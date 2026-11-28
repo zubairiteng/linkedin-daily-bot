@@ -23,31 +23,31 @@ class TopicConfig:
     search_keywords: str
 
 
-# The four configured high-engagement developer & AI topics to rotate
+# The four configured high-engagement opportunity & alert categories
 TOPICS: Dict[str, TopicConfig] = {
-    "ai_coding": TopicConfig(
-        id="ai_coding",
-        name="AI Coding, Python & Developer Tools",
-        rss_query='("Cursor AI" OR "GitHub Copilot" OR "Python AI" OR "Claude 3.5" OR "coding assistant" OR "AI coding agent") -stocks -revenue when:3d',
-        search_keywords="Cursor GitHub Copilot Python AI coding agents developer productivity",
+    "cm_internships_jobs": TopicConfig(
+        id="cm_internships_jobs",
+        name="CM IT Internships, NAVTTC & Paid Tech Programs",
+        rss_query='("CM IT Internship" OR "Chief Minister Internship" OR "NAVTTC" OR "DigiSkills" OR "PM Youth Program" OR "IT internships Pakistan") when:14d',
+        search_keywords="CM IT internship Punjab NAVTTC DigiSkills paid tech internships Pakistan students",
     ),
-    "genai_career": TopicConfig(
-        id="genai_career",
-        name="AI Skills, Careers & Developer Roadmaps",
-        rss_query='("AI engineer roadmap" OR "software developer skills" OR "AI jobs" OR "tech hiring" OR "Python career") -investing -stocks when:3d',
-        search_keywords="AI skills tech career software developer jobs hiring roadmap",
+    "free_scholarships_courses": TopicConfig(
+        id="free_scholarships_courses",
+        name="Fully-Funded Scholarships & Free Tech Certifications",
+        rss_query='("HEC scholarship" OR "fully funded scholarship" OR "Google career certificates" OR "free certification" OR "DAAD scholarship" OR "Erasmus Mundus") when:14d',
+        search_keywords="HEC scholarship free Google certificates fully funded tech courses Pakistan",
     ),
-    "ai_models": TopicConfig(
-        id="ai_models",
-        name="Top Practical AI Models & Open Source",
-        rss_query='("DeepSeek" OR "OpenAI" OR "Claude" OR "Ollama" OR "open source LLM" OR "Hugging Face") -stocks -shares -earnings when:3d',
-        search_keywords="DeepSeek OpenAI Claude Ollama open source AI models developer",
+    "cyber_security_alerts": TopicConfig(
+        id="cyber_security_alerts",
+        name="Cybersecurity Warnings, Online Scams & Threat Alerts",
+        rss_query='("WhatsApp scam" OR "banking fraud alert" OR "cyber security warning" OR "phishing alert" OR "data breach Pakistan") when:14d',
+        search_keywords="cybersecurity warning WhatsApp scams banking fraud phishing alert Pakistan",
     ),
-    "ai_agents": TopicConfig(
-        id="ai_agents",
-        name="AI Agents & Automation Workflows",
-        rss_query='("AI agents" OR "LangChain" OR "LlamaIndex" OR "CrewAI" OR "AutoGen" OR "agentic workflow") -revenue -earnings -accounting when:3d',
-        search_keywords="AI agents LangChain LlamaIndex CrewAI AutoGen developer workflow",
+    "teachers_academics_wins": TopicConfig(
+        id="teachers_academics_wins",
+        name="Opportunities & Good News for CS Teachers & Lecturers",
+        rss_query='("HEC faculty" OR "teacher training" OR "HEC research grant" OR "PhD scholarship teachers" OR "CS lecturer Pakistan") when:14d',
+        search_keywords="HEC faculty development teacher training research grant CS lecturer Pakistan",
     ),
 }
 

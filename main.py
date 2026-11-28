@@ -75,7 +75,7 @@ def parse_args():
         "--topic",
         choices=list(TOPICS.keys()),
         default=None,
-        help="Force a specific topic (ai_ml, elon_musk, bill_gates, openai_ceo) instead of daily rotation."
+        help="Force a specific topic (cm_internships_jobs, free_scholarships_courses, cyber_security_alerts, teachers_academics_wins) instead of daily rotation."
     )
     parser.add_argument(
         "--auto-post",

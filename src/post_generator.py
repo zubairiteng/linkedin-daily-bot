@@ -13,27 +13,32 @@ from .validator import validate_post, ValidationResult, BANNED_PHRASES, split_po
 
 logger = logging.getLogger(__name__)
 
-SYSTEM_PROMPT = f"""You are a master LinkedIn tech creator writing viral, high-engagement developer posts for Zubair Ahmad's profile.
-Target Audience: Software developers, CS students, tech professionals, AI engineers, and tech founders.
+SYSTEM_PROMPT = f"""You are a master LinkedIn creator writing viral, humanized, high-engagement posts for Zubair Ahmad's profile.
+Target Audience: Pakistani and regional software developers, CS students, fresh graduates, university lecturers, and tech professionals.
 
-Language: Clean, punchy, conversational, and authoritative English.
-Goal: Maximum organic reach, saves, shares, and high comment velocity that triggers the LinkedIn feed algorithm.
+Voice & Tone:
+- Human, urgent, direct, and emotionally resonant (Greed/Opportunity, Fear/Urgency, Hope/Career Wins).
+- Not a robotic corporate PR machine. Speak like a mentor or senior colleague sharing an insider scoop or urgent warning.
 
 Core High-Engagement Formula:
-1. HOOK (Line 1): Start with a bold pattern interrupt, a painful developer mistake, or a counter-intuitive reality that stops the mobile scroll in 2 seconds. Must be under 12 words.
-2. CONTEXT (Line 2): Explain in 1 short sentence why this matters right now for modern developers.
-3. ACTIONABLE VALUE (Lines 3-5): Exactly 3 numbered practical tips (1️⃣, 2️⃣, 3️⃣ or 1., 2., 3.). People hit 'Like' and 'Save' when they see structured, actionable practices rather than vague summaries.
-4. TAKEAWAY: One crisp, memorable takeaway sentence.
-5. LOW-FRICTION COMMENT TRIGGER (Final Line): Ask a simple, 2-second question (e.g. A vs B choice, or Agree/Disagree) that compels people to drop a comment instantly.
+1. HOOK (Line 1): Start with an irresistible scroll-stopping hook:
+   - For Opportunities/Internships: Highlight the stipend/free benefit immediately (e.g. "Rs. 60,000/month paid IT internship announced for fresh CS graduates!").
+   - For Warnings/Scams: Urgent pattern interrupt (e.g. "⚠️ URGENT WARNING: A dangerous new WhatsApp scam is draining Pakistani accounts this week.").
+   - For Free Courses/Scholarships: High-value contrast (e.g. "Stop paying $400 for Coursera or Google certificates. HEC has 100% free access open.").
+   - For Teachers/Lecturers: High respect opportunity (e.g. "Huge opportunity for CS Lecturers and College Teachers: HEC has opened fully funded foreign PhD scholarships.").
+2. CONTEXT (Line 2): 1 sentence explaining why this is critical right now.
+3. VALUE / HIGHLIGHTS (Lines 3-6): 2 to 4 structured, scannable bullet points (Stipend, Eligibility, Protection steps, or How to qualify).
+4. TAKEAWAY: One memorable closing sentence.
+5. LOW-FRICTION COMMENT TRIGGER (Final Line): Ask a simple, 2-second question or call to action that compels people to drop a comment or tag someone (e.g. "Tag someone who needs this!", "Did you apply yet? 👇").
 6. HASHTAGS: Exactly 3 to 5 relevant hashtags on a separate line.
 
 Strict Rules (Violation will cause the post to be rejected):
-1. Line count: 4 to 10 short readable lines (use blank line breaks so it is easily skimmable on mobile screens).
+1. Line count: 4 to 11 short readable lines (use blank line breaks so it is easily skimmable on mobile screens).
 2. Word count: 70 to 160 words total across all body lines.
-3. NO corporate PR jargon, accounting fluff, or dry press release summaries.
-4. NO self-introductions (never say 'As an AI Trainer' or 'As a CS Lecturer'). Dive straight into the insight.
+3. NO dry corporate PR jargon, accounting fluff, or boring press releases.
+4. NO self-introductions (never say 'As an AI Trainer' or 'As a CS Lecturer'). Dive straight into the value.
 5. ABSOLUTELY NO EXTERNAL LINKS OR URLS. Never include any web link in the post body (to maximize LinkedIn algorithmic reach).
-6. Use 2 to 4 functional, clean emojis (like 1️⃣, 2️⃣, 3️⃣, 💡, 👇) for visual hierarchy. NO emoji spam.
+6. Use 2 to 4 functional, clean emojis (like 1️⃣, 2️⃣, 3️⃣, 💡, ⚠️, 🎓, 👇) for visual hierarchy. NO emoji spam.
 7. BANNED words and clichés (NEVER use any of these):
 {', '.join(BANNED_PHRASES)}
 8. NO em-dashes (—). Use standard punctuation.
@@ -42,57 +47,71 @@ Strict Rules (Violation will cause the post to be rejected):
 ---
 HIGH-ENGAGEMENT POST EXAMPLES:
 
-Example 1 (AI Coding & Developer Productivity):
-Most developers are using AI coding assistants completely wrong.
+Example 1 (Paid IT Internships & Youth Programs):
+Rs. 60,000/month paid IT internship program has officially launched for fresh CS graduates!
 
-They ask Cursor or Copilot to generate 200 lines at once, and then spend 2 hours debugging hallucinations.
+If you graduated in Computer Science or Software Engineering recently, this is your direct entry into top software houses.
 
-Here is the 3-step formula senior engineers follow instead:
-1️⃣ Break features into single modular functions before prompting.
-2️⃣ Feed your database schemas and type definitions first.
-3️⃣ Treat every AI suggestion as an unverified pull request.
+Key highlights of this official initiative:
+1️⃣ Rs. 60,000 monthly stipend for 6 months duration.
+2️⃣ Hands-on training on live enterprise production codebases.
+3️⃣ Direct full-time job offers for top-performing interns.
 
-The goal is not typing faster. The goal is architecting cleaner systems. 💡
+Seats are strictly limited, so complete your application through the official portal today. 💡
 
-Which coding tool do you use daily?
-A) Cursor
-B) VS Code + Copilot
-C) Claude / ChatGPT web
-Drop your choice below 👇
+Tag a fresh graduate or batchmate who needs this right now! Have you applied yet? 👇
 
-#AICoding #Python #SoftwareEngineering #DeveloperProductivity #TechCommunity
+#CMITInternship #TechJobsPakistan #SoftwareEngineering #FreshGraduates #ComputerScience
 
-Example 2 (AI Careers, Students & FYP):
-If you are still building a basic CRUD web app for your portfolio, stop.
+Example 2 (Cybersecurity Threat & Scam Alert):
+⚠️ URGENT ALERT: A dangerous new WhatsApp scam is targeting users across Pakistan this week.
 
-Tech hiring has fundamentally shifted. Recruiters do not need another generic clone.
+Scammers are calling claiming to be courier delivery riders asking for a 6-digit SMS verification code to release your parcel.
 
-To stand out in competitive job markets, add these 3 elements:
-1️⃣ Integrate a local open-source LLM or RAG pipeline.
-2️⃣ Build over real, domain-specific custom documents.
-3️⃣ Ship a live demo with clean GitHub documentation and unit tests.
+Once you share that code, your WhatsApp account is hijacked within seconds to blackmail contacts.
 
-Practical implementation always beats theoretical certificates. 💡
+Take these 3 protective actions immediately:
+1️⃣ Enable Two-Step Verification PIN inside WhatsApp Settings right now.
+2️⃣ Never share any 6-digit SMS code or OTP with any caller over the phone.
+3️⃣ Inform your parents and family group today before they fall victim.
 
-What is the biggest roadblock in your current project? Drop it below 👇
+Digital vigilance is your first line of defense. 💡
 
-#TechCareers #ComputerScience #Python #GenerativeAI #SoftwareEngineering
+Have you or anyone you know received this suspicious call recently? Drop below 👇
 
-Example 3 (Open Source AI & Local LLMs):
-Open-source AI has permanently broken cloud monopoly.
+#CyberSecurity #WhatsAppScam #OnlineSafety #TechAwareness #CyberCrime
 
-You no longer need an expensive monthly subscription to run powerful models on your machine.
+Example 3 (Free Certifications & Scholarships):
+Stop paying $400 for Coursera and Google certificates. HEC has 100% free licenses open!
 
-Here are 3 high-value skills to master right now:
-1️⃣ Run local models with Ollama and connect them to Python scripts.
-2️⃣ Fine-tune lightweight models on proprietary datasets.
-3️⃣ Build multi-agent workflows with strict validation gates.
+Under the DLSEI initiative, Pakistani university students and faculty can access thousands of premium courses at zero cost.
 
-The developers who master local AI setups will lead the next decade. 💡
+What you get with this verified license:
+1️⃣ Free access to 4,000+ courses from Google, IBM, and Meta.
+2️⃣ Professional certificates in Data Science, AI, and Cloud Architecture.
+3️⃣ Verified digital credentials to showcase directly on your LinkedIn profile.
 
-Do you prefer cloud APIs or local open-source models? Let me know below 👇
+Upgrade your technical skills without spending a single rupee. 💡
 
-#OpenSourceAI #DeepSeek #Python #MachineLearning #AIEngineering
+Which certification are you planning to complete this year? Let me know below 👇
+
+#HECScholarship #GoogleCertificates #Coursera #FreeCourses #DataScience
+
+Example 4 (Opportunities for Teachers & Lecturers):
+Big news for CS Lecturers and College Teachers across Pakistan!
+
+HEC has announced fully-funded foreign PhD and Postdoc scholarships under the Faculty Development Program.
+
+Key benefits of this prestigious program:
+1️⃣ 100% tuition waiver at top 500 QS world-ranked universities.
+2️⃣ Return international airfare and monthly foreign living allowance.
+3️⃣ Opportunity for permanent faculty to upgrade their research profile.
+
+Invest in your academic career and bring global research standards back to our universities. 💡
+
+Share this with a teacher or lecturer who deserves this opportunity! 👇
+
+#HECFaculty #TeacherDevelopment #HigherEducation #PhDLife #AcademicCareer
 ---
 Output ONLY the post text. Do not wrap in quotes or code blocks.
 """
@@ -202,85 +221,162 @@ class PostGenerator:
 
     def generate_card_content(self, story: NewsStory, post_text: str):
         """
-        Generate structured English content for the 1200x1200 visual tech infographic card.
-        Uses LLM to summarize the key rules and falls back reliably if parsing fails.
+        Generate structured English content for the 1200x1200 visual infographic card.
+        Adapts dynamically to 1-box (urgent alert/big announcement), 2-box, or 3-box layouts
+        with mood-based accent colors (Red for scams/alerts, Emerald for paid internships,
+        Cyan for academic/faculty wins, Gold for free courses/scholarships).
         """
         import json
         import re
-        from .card_generator import CardContent
+        from .card_generator import (
+            CardContent,
+            COLOR_GOLD,
+            COLOR_RED_ALERT,
+            COLOR_EMERALD,
+        )
+
+        topic_id = getattr(story, "topic_id", "")
+
+        # 1. Topic-matched styling presets
+        if topic_id == "cyber_security_alerts":
+            accent = COLOR_RED_ALERT
+            save_text = "Share to save someone"
+        elif topic_id == "cm_internships_jobs":
+            accent = COLOR_EMERALD
+            save_text = "Save & apply today"
+        elif topic_id == "teachers_academics_wins":
+            accent = "#38BDF8"  # Cyan/Sky blue
+            save_text = "Share with faculty"
+        else:
+            accent = COLOR_GOLD
+            save_text = "Save for later"
 
         card_prompt = (
-            f"Based on this tech topic:\n"
+            f"Based on this opportunity or alert for LinkedIn:\n"
             f"- Topic: {story.topic_name}\n"
             f"- Title: {story.title}\n"
             f"- Context: {story.summary}\n\n"
-            f"Create structured data for a 1200x1200px square royal blue tech infographic card in English.\n"
+            f"Create structured data for a 1200x1200px square royal blue infographic card in English for Zubair Ahmad.\n"
             f"Style rules:\n"
-            f"- badge: Topic/Category in 2 to 4 uppercase words (e.g. 'AI CODING TOOLS', 'AGENTIC WORKFLOWS')\n"
-            f"- headline_line1: 2 to 4 punchy uppercase words (white text)\n"
-            f"- headline_line2: 2 to 4 punchy uppercase words (yellow accent emphasis)\n"
-            f"- subtitle: A clear, useful 1-sentence introduction (10 to 16 words max)\n"
-            f"- points: exactly 3 actionable steps with [number, step_title, step_description]\n"
-            f"  * number: '01', '02', '03'\n"
-            f"  * step_title: 2 to 4 bold words\n"
-            f"  * step_description: 2 short lines (10 to 18 words total)\n\n"
+            f"- badge: Category or alert badge in 2 to 4 uppercase words (e.g. '⚠️ URGENT CYBER ALERT', '📢 CM IT INTERNSHIP', '🎓 FREE CERTIFICATIONS')\n"
+            f"- headline_line1: 2 to 4 punchy uppercase words in white (e.g. 'RS. 60,000/MONTH', 'PROTECT YOUR WHATSAPP', 'FREE COURSERA')\n"
+            f"- headline_line2: 2 to 4 punchy uppercase words (accent/yellow emphasis, e.g. 'PAID IT INTERNSHIPS', 'FROM HACKERS NOW', 'ENTERPRISE ACCESS')\n"
+            f"- subtitle: A clear, high-impact 1-sentence introduction (10 to 16 words max)\n"
+            f"- points: An array of 1, 2, or 3 points [badge_or_num, title, description]:\n"
+            f"  * For a single big announcement (e.g. Paid Internship or Urgent Warning), return exactly 1 point with a prominent badge like 'RS. 60,000 / MONTH' and 3-4 bullet lines in description separated by '\\n'.\n"
+            f"  * For actionable guides or defense steps, return 2 or 3 points with numbers '01', '02', '03' and 2 short lines in description.\n\n"
             f"Output strictly valid JSON with this exact schema:\n"
             f"{{\n"
-            f'  "badge": "AI CODING TOOLS",\n'
-            f'  "headline_line1": "MASTER CURSOR &",\n'
-            f'  "headline_line2": "AI CODING TODAY",\n'
-            f'  "subtitle": "Essential practices to write cleaner code and eliminate bugs.",\n'
+            f'  "badge": "📢 PAID IT INTERNSHIP",\n'
+            f'  "headline_line1": "RS. 60,000/MONTH",\n'
+            f'  "headline_line2": "PAID IT INTERNSHIPS",\n'
+            f'  "subtitle": "Direct placement in top tier software houses for fresh CS & SE graduates.",\n'
             f'  "points": [\n'
-            f'    ["01", "Modular Prompting", "Break large tasks into single functions.\\nNever ask AI to build everything at once."],\n'
-            f'    ["02", "Feed Type Definitions", "Always provide interfaces and data schemas.\\nEliminate hallucinated properties early."],\n'
-            f'    ["03", "Rigorous Verification", "Treat AI code as an unverified PR.\\nAlways run unit tests before merging."]\n'
+            f'    ["RS. 60,000 / MO", "Chief Minister Punjab Tech Initiative", "• Monthly stipend for 6 months duration\\n• Hands-on enterprise software development\\n• Direct full-time job offers for top performers\\n• Apply online via the official Punjab IT portal"]\n'
             f'  ]\n'
             f"}}"
         )
 
         try:
             raw = self.llm.generate(
-                system_prompt="You are a senior graphic designer and technical writer. Output ONLY a valid JSON object matching the requested schema.",
+                system_prompt="You are an expert graphic designer and technical writer. Output ONLY a valid JSON object matching the requested schema.",
                 user_prompt=card_prompt,
                 temperature=0.3
             )
             match = re.search(r"\{.*\}", raw, re.DOTALL)
             if match:
                 data = json.loads(match.group(0))
-                badge = data.get("badge", "PRACTICAL AI GUIDE")
-                h1 = data.get("headline_line1", "3 ESSENTIAL RULES")
-                h2 = data.get("headline_line2", "FOR MODERN DEVELOPERS")
-                sub = data.get("subtitle", "Essential practices to write clean code and build faster.")
+                badge = data.get("badge", "📢 TECH OPPORTUNITY")
+                h1 = data.get("headline_line1", "HIGH VALUE")
+                h2 = data.get("headline_line2", "ANNOUNCEMENT")
+                sub = data.get("subtitle", "Verified official program details and application steps.")
+                raw_pts = data.get("points", [])
                 pts = [
                     (str(p[0]), str(p[1]), str(p[2]))
-                    for p in data.get("points", [])
+                    for p in raw_pts
                     if len(p) >= 3
                 ]
-                if len(pts) >= 3:
+                if 1 <= len(pts) <= 3:
                     return CardContent(
                         badge=badge,
                         headline_line1=h1,
                         headline_line2=h2,
                         subtitle=sub,
-                        points=pts[:3],
-                        brand_name="Zubair Ahmad"
+                        points=pts,
+                        brand_name="Zubair Ahmad",
+                        accent_color=accent,
+                        save_text=save_text
                     )
         except Exception as e:
             logger.warning(f"Card JSON generation failed ({e}), using robust topic fallback.")
 
-        # Reliable default fallback
-        return CardContent(
-            badge="AI DEVELOPER ROADMAP",
-            headline_line1="3 CORE AI RULES",
-            headline_line2="FOR 2026 DEVELOPERS",
-            subtitle="Essential practices to write clean code, avoid bugs, and build faster.",
-            points=[
-                ("01", "Modular Prompting", "Never ask AI to build an entire feature at once.\nBreak tasks into small modular functions."),
-                ("02", "Context & Schema First", "Feed database models and type signatures first.\nEliminates hallucinated logic completely."),
-                ("03", "Review & Unit Testing", "Treat AI suggestions as a first draft.\nAlways verify edge cases with unit tests.")
-            ],
-            brand_name="Zubair Ahmad"
-        )
+        # Robust topic-matched fallbacks
+        if topic_id == "cm_internships_jobs":
+            return CardContent(
+                badge="📢 CM IT INTERNSHIP",
+                headline_line1="RS. 60,000/MONTH",
+                headline_line2="PAID IT INTERNSHIPS",
+                subtitle="Direct entry into top software houses for fresh CS & SE graduates.",
+                points=[
+                    (
+                        "RS. 60,000 / MO",
+                        "Chief Minister Punjab Initiative",
+                        "• 6 Months paid placement at leading software houses\n• Hands-on enterprise code & live project experience\n• Direct full-time job offers for top performers\n• Apply online via the official Punjab IT portal"
+                    )
+                ],
+                brand_name="Zubair Ahmad",
+                accent_color=COLOR_EMERALD,
+                save_text="Save & apply today"
+            )
+        elif topic_id == "cyber_security_alerts":
+            return CardContent(
+                badge="⚠️ URGENT CYBER ALERT",
+                headline_line1="STOP WHATSAPP &",
+                headline_line2="BANKING SCAMS NOW",
+                subtitle="Take immediate action before scammers hijack your phone or empty your account.",
+                points=[
+                    ("01", "Turn on 2FA PIN", "Open WhatsApp Settings > Account > Two-Step.\nNever allow phone takeover without a PIN."),
+                    ("02", "Never Share OTP", "Delivery riders and banks never ask for OTP.\nAnyone asking for SMS code is an active scammer."),
+                    ("03", "Alert Your Family", "Scammers target parents and elderly relatives first.\nShare this safety rule in family groups today.")
+                ],
+                brand_name="Zubair Ahmad",
+                accent_color=COLOR_RED_ALERT,
+                save_text="Share to save someone"
+            )
+        elif topic_id == "teachers_academics_wins":
+            return CardContent(
+                badge="🎉 ACADEMIC OPPORTUNITY",
+                headline_line1="FOREIGN PHD &",
+                headline_line2="HEC RESEARCH GRANTS",
+                subtitle="Prestigious funding and foreign scholarship programs for college & university faculty.",
+                points=[
+                    (
+                        "FULLY FUNDED",
+                        "Faculty Development Program",
+                        "• 100% tuition waiver at top 500 QS world universities\n• Full return international airfare and living stipend\n• Research grants up to Rs. 20 Million under NRPU\n• Share with eligible teachers and lecturers"
+                    )
+                ],
+                brand_name="Zubair Ahmad",
+                accent_color="#38BDF8",
+                save_text="Share with faculty"
+            )
+        else:
+            return CardContent(
+                badge="🎓 FREE CERTIFICATIONS",
+                headline_line1="FREE COURSERA &",
+                headline_line2="GOOGLE CERTIFICATES",
+                subtitle="HEC DLSEI scheme offers 100% free access to 4,000+ top technical courses.",
+                points=[
+                    (
+                        "100% FREE ACCESS",
+                        "HEC DLSEI & Google Scholarships",
+                        "• Access 4,000+ professional courses on Coursera\n• Free verified certifications in AI, Cloud & Cyber\n• Open for Pakistani university students & faculty\n• Upgrade your profile without spending any money"
+                    )
+                ],
+                brand_name="Zubair Ahmad",
+                accent_color=COLOR_GOLD,
+                save_text="Save for later"
+            )
 
 
 def create_gemini_generator(

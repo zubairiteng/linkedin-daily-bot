@@ -73,3 +73,80 @@ def test_custom_content_card(tmp_path):
 
     with Image.open(result) as img:
         assert img.size == (1200, 1200)
+
+
+def test_single_box_opportunity_card(tmp_path):
+    """Verify 1-box layout rendering for big opportunity announcements."""
+    from src.card_generator import COLOR_EMERALD
+    content = CardContent(
+        badge="📢 CM IT INTERNSHIP",
+        headline_line1="RS. 60,000/MONTH",
+        headline_line2="PAID IT INTERNSHIPS",
+        subtitle="Direct entry into top software houses for fresh CS & SE graduates.",
+        points=[
+            (
+                "RS. 60,000 / MO",
+                "Chief Minister Punjab Initiative",
+                "• 6 Months paid placement at leading software houses\n• Hands-on enterprise code & live project experience\n• Direct full-time job offers for top performers\n• Apply online via the official Punjab IT portal"
+            )
+        ],
+        brand_name="Zubair Ahmad",
+        accent_color=COLOR_EMERALD,
+        save_text="Save & apply today"
+    )
+    out_path = tmp_path / "single_box_card.png"
+    result = generate_infographic_card(content, out_path)
+    assert result.exists()
+
+    with Image.open(result) as img:
+        assert img.size == (1200, 1200)
+        assert img.format == "PNG"
+
+
+def test_dual_box_comparison_card(tmp_path):
+    """Verify 2-box layout rendering for dual breakdowns/comparisons."""
+    content = CardContent(
+        badge="💡 CAREER DECISION",
+        headline_line1="STARTUP VS",
+        headline_line2="ENTERPRISE CORP",
+        subtitle="Choosing the right engineering path for your first 3 years in tech.",
+        points=[
+            ("01", "Early-Stage Startup", "High ownership and end-to-end full-stack exposure.\nAccelerates practical problem-solving rapidly."),
+            ("02", "Tier-1 Enterprise", "Structured mentorship, high-scale architecture & stability.\nLearn production reliability best practices.")
+        ],
+        brand_name="Zubair Ahmad",
+        save_text="Save for your career"
+    )
+    out_path = tmp_path / "dual_box_card.png"
+    result = generate_infographic_card(content, out_path)
+    assert result.exists()
+
+    with Image.open(result) as img:
+        assert img.size == (1200, 1200)
+        assert img.format == "PNG"
+
+
+def test_cyber_security_alert_card(tmp_path):
+    """Verify alert card rendering with alert red accent and safety points."""
+    from src.card_generator import COLOR_RED_ALERT
+    content = CardContent(
+        badge="⚠️ URGENT CYBER ALERT",
+        headline_line1="STOP WHATSAPP &",
+        headline_line2="BANKING SCAMS NOW",
+        subtitle="Take immediate action before scammers hijack your phone or empty your account.",
+        points=[
+            ("01", "Turn on 2FA PIN", "Open WhatsApp Settings > Account > Two-Step.\nNever allow phone takeover without a PIN."),
+            ("02", "Never Share OTP", "Delivery couriers and banks never ask for OTP.\nAnyone asking for SMS code is an active scammer."),
+            ("03", "Alert Your Family", "Scammers target parents and elderly relatives first.\nShare this safety rule in family groups today.")
+        ],
+        brand_name="Zubair Ahmad",
+        accent_color=COLOR_RED_ALERT,
+        save_text="Share to save someone"
+    )
+    out_path = tmp_path / "cyber_alert_card.png"
+    result = generate_infographic_card(content, out_path)
+    assert result.exists()
+
+    with Image.open(result) as img:
+        assert img.size == (1200, 1200)
+        assert img.format == "PNG"
