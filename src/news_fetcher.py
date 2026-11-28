@@ -135,6 +135,26 @@ CURATED_OPPORTUNITIES_REGISTRY: Dict[str, List[NewsStory]] = {
             published_at=datetime.now(timezone.utc),
             importance_score=9.6
         ),
+        NewsStory(
+            topic_id="free_scholarships_courses",
+            topic_name="Fully-Funded Scholarships & Free Tech Certifications",
+            title="Honhaar Merit Scholarship Program: 100% Tuition Fee Coverage for BS & Graduate Students",
+            url="https://honhaarscholarship.punjabhec.gov.pk/bs-graduate-scholarships",
+            summary="Chief Minister Honhaar Scholarship Program covers 100% of tuition fees for deserving Bachelor's (BS) and undergraduate students in Computer Science, AI, Data Science, and Engineering across public and top private universities.",
+            source="Punjab Higher Education Commission (PHEC)",
+            published_at=datetime.now(timezone.utc),
+            importance_score=9.7
+        ),
+        NewsStory(
+            topic_id="free_scholarships_courses",
+            topic_name="Fully-Funded Scholarships & Free Tech Certifications",
+            title="Stipendium Hungaricum Fully-Funded Scholarships via HEC: BS, MS & PhD in Europe",
+            url="https://hec.gov.pk/stipendium-hungaricum-europe-scholarship",
+            summary="HEC invites applications from Pakistani students for Stipendium Hungaricum fully-funded scholarships in Hungary for Bachelor's, Master's, and PhD degrees, covering 100% tuition, accommodation, medical insurance, and monthly stipend.",
+            source="Higher Education Commission (HEC)",
+            published_at=datetime.now(timezone.utc),
+            importance_score=9.5
+        ),
     ],
     "cyber_security_alerts": [
         NewsStory(
@@ -157,6 +177,16 @@ CURATED_OPPORTUNITIES_REGISTRY: Dict[str, List[NewsStory]] = {
             published_at=datetime.now(timezone.utc),
             importance_score=9.7
         ),
+        NewsStory(
+            topic_id="cyber_security_alerts",
+            topic_name="Cybersecurity Warnings, Online Scams & Threat Alerts",
+            title="Shocking AI Voice Cloning Scam Warning: Criminals Mimic Family Voices on Calls for Urgent Cash",
+            url="https://cert.gov.pk/advisory-ai-voice-cloning-scams",
+            summary="Cybersecurity experts warn of rising AI voice cloning scams where attackers clone a family member's voice from social media videos and call parents begging for urgent Easypaisa or JazzCash transfers.",
+            source="Cyber Security Advisory Pakistan",
+            published_at=datetime.now(timezone.utc),
+            importance_score=9.8
+        ),
     ],
     "teachers_academics_wins": [
         NewsStory(
@@ -178,6 +208,16 @@ CURATED_OPPORTUNITIES_REGISTRY: Dict[str, List[NewsStory]] = {
             source="HEC Research & Development Division",
             published_at=datetime.now(timezone.utc),
             importance_score=9.5
+        ),
+        NewsStory(
+            topic_id="teachers_academics_wins",
+            topic_name="Opportunities & Good News for CS Teachers & Lecturers",
+            title="Free HEC National Academy of Higher Education (NAHE) AI & Teaching Certification for Faculty",
+            url="https://nahe.hec.gov.pk/free-faculty-ai-certification",
+            summary="HEC's NAHE launches 100% free certified professional development cohorts for university lecturers and college teachers covering Generative AI in classrooms, modern research tools, and outcome-based education.",
+            source="HEC NAHE",
+            published_at=datetime.now(timezone.utc),
+            importance_score=9.4
         ),
     ]
 }
