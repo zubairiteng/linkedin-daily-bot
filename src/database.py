@@ -8,6 +8,7 @@ Handles local SQLite storage (posted.db) for:
 """
 
 import difflib
+import json
 import logging
 import sqlite3
 from datetime import datetime, timedelta
@@ -85,6 +86,38 @@ class Database:
             cursor.execute("CREATE INDEX IF NOT EXISTS idx_posts_created ON posts(created_at)")
             cursor.execute("CREATE INDEX IF NOT EXISTS idx_posts_topic ON posts(topic_id)")
             conn.commit()
+        self._sync_posted_history()
+
+    def _sync_posted_history(self) -> None:
+        """
+        Sync pre-recorded posts from posted_history.json (if present in the same directory).
+        Prevents duplicate posts between local runs and remote CI runners.
+        """
+        history_file = self.db_path.parent / "posted_history.json"
+        if not history_file.exists():
+            return
+        try:
+            entries = json.loads(history_file.read_text(encoding="utf-8"))
+            if not isinstance(entries, list):
+                return
+            with self._connection() as conn:
+                cursor = conn.cursor()
+                for item in entries:
+                    url = clean_url(item.get("url", ""))
+                    title = item.get("title", "").strip()
+                    topic_id = item.get("topic_id", "unknown")
+                    urn = item.get("linkedin_urn")
+                    if url and title:
+                        cursor.execute(
+                            """
+                            INSERT OR IGNORE INTO posts (topic_id, title, url, content, status, linkedin_urn, created_at)
+                            VALUES (?, ?, ?, '', 'posted', ?, CURRENT_TIMESTAMP)
+                            """,
+                            (topic_id, title, url, urn)
+                        )
+                conn.commit()
+        except Exception as e:
+            logger.warning(f"Failed to sync posted_history.json: {e}")
 
     def is_url_posted(self, url: str) -> bool:
         """Check if an article URL has already been recorded/posted."""

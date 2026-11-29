@@ -27,27 +27,27 @@ class TopicConfig:
 TOPICS: Dict[str, TopicConfig] = {
     "cm_internships_jobs": TopicConfig(
         id="cm_internships_jobs",
-        name="CM IT Internships, NAVTTC & Paid Tech Programs",
-        rss_query='("CM IT Internship" OR "Chief Minister Internship" OR "NAVTTC" OR "DigiSkills" OR "PM Youth Program" OR "IT internships Pakistan") when:14d',
-        search_keywords="CM IT internship Punjab NAVTTC DigiSkills paid tech internships Pakistan students",
+        name="CM IT Internships, PSDF, NAVTTC, TEVTA & PITB Programs",
+        rss_query='("CM IT Internship" OR "PSDF" OR "NAVTTC" OR "TEVTA" OR "PITB" OR "DigiSkills" OR "IT internships Pakistan") when:14d',
+        search_keywords="CM IT internship PSDF NAVTTC TEVTA PITB DigiSkills paid tech internships Pakistan",
     ),
     "free_scholarships_courses": TopicConfig(
         id="free_scholarships_courses",
         name="Fully-Funded Scholarships & Free Tech Certifications",
-        rss_query='("HEC scholarship" OR "fully funded scholarship" OR "Google career certificates" OR "free certification" OR "DAAD scholarship" OR "Erasmus Mundus") when:14d',
-        search_keywords="HEC scholarship free Google certificates fully funded tech courses Pakistan",
+        rss_query='("HEC scholarship" OR "Honhaar scholarship" OR "fully funded scholarship" OR "Google career certificates" OR "free certification" OR "Stipendium Hungaricum" OR "Erasmus Mundus") when:14d',
+        search_keywords="HEC scholarship Honhaar free Google certificates fully funded courses Pakistan",
     ),
     "cyber_security_alerts": TopicConfig(
         id="cyber_security_alerts",
-        name="Cybersecurity Warnings, Online Scams & Threat Alerts",
-        rss_query='("WhatsApp scam" OR "banking fraud alert" OR "cyber security warning" OR "phishing alert" OR "data breach Pakistan") when:14d',
-        search_keywords="cybersecurity warning WhatsApp scams banking fraud phishing alert Pakistan",
+        name="Cybersecurity Warnings, Online Scams & Surprising Alerts",
+        rss_query='("WhatsApp scam" OR "banking fraud alert" OR "cyber security warning" OR "phishing alert" OR "PakCERT" OR "FIA cyber crime") when:14d',
+        search_keywords="cybersecurity warning WhatsApp scams banking fraud PakCERT FIA alert Pakistan",
     ),
     "teachers_academics_wins": TopicConfig(
         id="teachers_academics_wins",
-        name="Opportunities & Good News for CS Teachers & Lecturers",
-        rss_query='("HEC faculty" OR "teacher training" OR "HEC research grant" OR "PhD scholarship teachers" OR "CS lecturer Pakistan") when:14d',
-        search_keywords="HEC faculty development teacher training research grant CS lecturer Pakistan",
+        name="Govt Lecturer Jobs, Universities & Academic Opportunities",
+        rss_query='("PPSC lecturer" OR "FPSC lecturer" OR "university jobs Pakistan" OR "HEC faculty" OR "HEC research grant" OR "PhD scholarship teachers") when:14d',
+        search_keywords="PPSC FPSC CS lecturer jobs university faculty HEC research grant Pakistan",
     ),
 }
 

@@ -89,3 +89,23 @@ def test_topic_rotation_tracking():
             status="posted"
         )
         assert db.get_last_posted_topic() == "openai_ceo"
+
+
+def test_posted_history_json_sync():
+    """Verify posted_history.json is synced on startup to block cross-runner duplicates."""
+    import json
+    with tempfile.TemporaryDirectory() as tmp_dir:
+        tmp_path = Path(tmp_dir)
+        history_file = tmp_path / "posted_history.json"
+        history_file.write_text(json.dumps([
+            {
+                "topic_id": "cm_internships_jobs",
+                "title": "CM Punjab Paid IT Internship Program 2026",
+                "url": "https://internship.punjab.gov.pk/cm-it-internship-2026",
+                "linkedin_urn": "urn:li:share:123"
+            }
+        ]), encoding="utf-8")
+
+        db = Database(tmp_path / "posted.db")
+        assert db.is_url_posted("https://internship.punjab.gov.pk/cm-it-internship-2026")
+        assert db.is_similar_title_posted("CM Punjab Paid IT Internship Program 2026")

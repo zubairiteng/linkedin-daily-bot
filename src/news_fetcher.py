@@ -83,6 +83,8 @@ BANNED_TITLE_KEYWORDS = [
 # High-relevance keywords for youth programs, scholarships, scams & developer opportunities
 DEVELOPER_BOOST_KEYWORDS = [
     "internship", "stipend", "cm punjab", "scholarship", "hec", "navttc",
+    "psdf", "tevta", "pitb", "e-rozgaar", "ppsc", "fpsc", "university",
+    "govt job", "government job", "free training",
     "digiskills", "free course", "certification", "google", "cybersecurity",
     "scam", "fraud", "phishing", "whatsapp", "teacher", "lecturer", "faculty",
     "research grant", "cursor", "copilot", "python", "github", "deepseek",
@@ -105,13 +107,33 @@ CURATED_OPPORTUNITIES_REGISTRY: Dict[str, List[NewsStory]] = {
         ),
         NewsStory(
             topic_id="cm_internships_jobs",
-            topic_name="CM IT Internships, NAVTTC & Paid Tech Programs",
+            topic_name="CM IT Internships, PSDF, NAVTTC, TEVTA & PITB Programs",
             title="NAVTTC Free High-Tech AI & Cloud Computing Training Batch: 100% Free with Monthly Stipend",
             url="https://navttc.gov.pk/high-tech-batch-2026",
             summary="National Vocational and Technical Training Commission (NAVTTC) opens free admissions for Prime Minister's High-Tech training in Artificial Intelligence, Python Programming, Cloud Computing, and Cyber Security with stipend for deserving candidates.",
             source="NAVTTC Pakistan",
             published_at=datetime.now(timezone.utc),
-            importance_score=9.5
+            importance_score=9.8
+        ),
+        NewsStory(
+            topic_id="cm_internships_jobs",
+            topic_name="CM IT Internships, PSDF, NAVTTC, TEVTA & PITB Programs",
+            title="PSDF 100% Free Paid Tech & Digital Skills Training: Monthly Stipend, Free Uniform & Job Placement",
+            url="https://psdf.org.pk/free-paid-skills-training-2026",
+            summary="Punjab Skills Development Fund (PSDF) offers 100% free technical, web development, e-commerce, and IT certifications with monthly stipend, free training material, and direct industry placement across Punjab.",
+            source="Punjab Skills Development Fund (PSDF)",
+            published_at=datetime.now(timezone.utc),
+            importance_score=9.7
+        ),
+        NewsStory(
+            topic_id="cm_internships_jobs",
+            topic_name="CM IT Internships, PSDF, NAVTTC, TEVTA & PITB Programs",
+            title="PITB e-Rozgaar & TEVTA Free IT Training Program: Earn Online with Zero Tuition Fees",
+            url="https://erozgaar.pitb.gov.pk/free-it-freelancing-training",
+            summary="Punjab Information Technology Board (PITB) and TEVTA jointly offer free hands-on training in Technical Web Development, UI/UX Design, E-Commerce, and Freelancing to empower graduates to earn in USD from home.",
+            source="PITB & TEVTA",
+            published_at=datetime.now(timezone.utc),
+            importance_score=9.6
         ),
     ],
     "free_scholarships_courses": [
@@ -218,6 +240,16 @@ CURATED_OPPORTUNITIES_REGISTRY: Dict[str, List[NewsStory]] = {
             source="HEC NAHE",
             published_at=datetime.now(timezone.utc),
             importance_score=9.4
+        ),
+        NewsStory(
+            topic_id="teachers_academics_wins",
+            topic_name="Govt Lecturer Jobs, Universities & Academic Opportunities",
+            title="PPSC, FPSC & Public University Lecturer / Assistant Professor Jobs: How CS Graduates Should Prepare",
+            url="https://ppsc.gop.pk/lecturer-university-faculty-preparation-2026",
+            summary="Provincial and Federal Public Service Commissions (PPSC/FPSC) and public universities regularly open BPS-17 Lecturer and BPS-19 Assistant Professor vacancies in Computer Science and IT. Key eligibility: MS/MPhil or BS (16 years) with strong fundamentals in OS, DBMS, Networking, and Algorithms.",
+            source="Higher Education & Public Service Guide",
+            published_at=datetime.now(timezone.utc),
+            importance_score=9.6
         ),
     ]
 }
