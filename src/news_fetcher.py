@@ -85,11 +85,22 @@ DEVELOPER_BOOST_KEYWORDS = [
     "internship", "stipend", "cm punjab", "scholarship", "hec", "navttc",
     "psdf", "tevta", "pitb", "e-rozgaar", "ppsc", "fpsc", "university",
     "govt job", "government job", "free training",
+    "visa", "chancenkarte", "opportunity card", "job seeker", "work permit",
+    "erasmus", "commonwealth", "csc", "germany", "uae", "schengen",
     "digiskills", "free course", "certification", "google", "cybersecurity",
     "scam", "fraud", "phishing", "whatsapp", "teacher", "lecturer", "faculty",
     "research grant", "cursor", "copilot", "python", "github", "deepseek",
     "open source", "developer", "coding", "remote job", "laptop"
 ]
+
+# Higher weight = selected more frequently in daily rotation based on high engagement
+TOPIC_ENGAGEMENT_WEIGHTS: Dict[str, float] = {
+    "free_scholarships_courses": 2.0,
+    "visa_global_opportunities": 2.0,
+    "cm_internships_jobs": 1.5,
+    "teachers_academics_wins": 1.0,
+    "cyber_security_alerts": 1.0,
+}
 
 
 # Curated verified registry of real, high-demand opportunities & threat warnings for Pakistan & tech community
@@ -176,6 +187,78 @@ CURATED_OPPORTUNITIES_REGISTRY: Dict[str, List[NewsStory]] = {
             source="Higher Education Commission (HEC)",
             published_at=datetime.now(timezone.utc),
             importance_score=9.5
+        ),
+        NewsStory(
+            topic_id="free_scholarships_courses",
+            topic_name="Fully-Funded Scholarships & Free Tech Certifications",
+            title="HEC Undergraduate Semester Exchange Program 2027: Fully-Funded Study Abroad (Deadline Dec 31)",
+            url="https://scholarship.hec.gov.pk/semester-exchange-2027",
+            summary="HEC Allama Muhammad Iqbal Undergraduate Semester Exchange Program 2027 is open for 3rd to 6th semester Pakistani BS students until December 31, 2026. Covers 100% tuition waiver, return airfare, and monthly living stipend abroad.",
+            source="Higher Education Commission (HEC)",
+            published_at=datetime.now(timezone.utc),
+            importance_score=9.9
+        ),
+        NewsStory(
+            topic_id="free_scholarships_courses",
+            topic_name="Fully-Funded Scholarships & Free Tech Certifications",
+            title="Commonwealth Shared Scholarships 2027 (UK): Full Tuition, Airfare & Stipend (Closing Dec 8)",
+            url="https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-2027",
+            summary="Applications are closing December 8, 2026 for UK Commonwealth Shared Scholarships 2027 for Master's students from Pakistan. Covers 100% UK tuition fees, return airfare, warm clothing allowance, and monthly living stipend.",
+            source="Commonwealth Scholarship Commission (UK)",
+            published_at=datetime.now(timezone.utc),
+            importance_score=10.0
+        ),
+        NewsStory(
+            topic_id="free_scholarships_courses",
+            topic_name="Fully-Funded Scholarships & Free Tech Certifications",
+            title="Chinese Government Scholarship (CSC) 2027-28 Open via HEC: BS, MS & PhD with Monthly Stipend",
+            url="https://hec.gov.pk/chinese-govt-csc-scholarship-2027",
+            summary="Chinese Government Scholarship (CSC) 2027-28 is open for Pakistani students in BS, Master's, and PhD programs. Covers 100% tuition, free on-campus hostel, medical insurance, and monthly stipend up to 3,500 RMB.",
+            source="HEC & China Scholarship Council",
+            published_at=datetime.now(timezone.utc),
+            importance_score=9.7
+        ),
+        NewsStory(
+            topic_id="free_scholarships_courses",
+            topic_name="Fully-Funded Scholarships & Free Tech Certifications",
+            title="Erasmus Mundus Joint Masters Scholarships (Europe): 100% Funded Multi-Country Degree",
+            url="https://ec.europa.eu/erasmus-mundus-scholarships-2027",
+            summary="Erasmus Mundus Joint Master's applications are open across European universities for 2027 intake. Covers full tuition fees, international travel allowance, health insurance, and generous monthly living stipend.",
+            source="European Union / Erasmus+",
+            published_at=datetime.now(timezone.utc),
+            importance_score=9.8
+        ),
+    ],
+    "visa_global_opportunities": [
+        NewsStory(
+            topic_id="visa_global_opportunities",
+            topic_name="Free Visa Updates, Work Permits & Global Tech Migration",
+            title="Germany Opportunity Card (Chancenkarte): Move to Europe Without a Job Offer & Work 20 Hrs/Week",
+            url="https://make-it-in-germany.com/opportunity-card-pakistan-2026",
+            summary="Pakistani university graduates with HEC-attested degrees and English (B2) or German (A1) can apply for Germany's 1-year Opportunity Card (Chancenkarte) to search for full-time tech jobs in Germany while legally working 20 hours/week part-time.",
+            source="German Federal Foreign Office / Make it in Germany",
+            published_at=datetime.now(timezone.utc),
+            importance_score=10.0
+        ),
+        NewsStory(
+            topic_id="visa_global_opportunities",
+            topic_name="Free Visa Updates, Work Permits & Global Tech Migration",
+            title="UAE 60, 90 & 120-Day Job Seeker Visa Update: No Local Sponsor Required for Skilled Graduates",
+            url="https://icp.gov.ae/uae-job-seeker-visit-visa-2026",
+            summary="Skilled tech professionals and bachelor's graduates from top universities can enter the UAE on a 60, 90, or 120-day Job Seeker Exploration Visa without any local host or sponsor to attend on-site interviews in Dubai and Abu Dhabi.",
+            source="UAE ICP & Gulf Career Advisory",
+            published_at=datetime.now(timezone.utc),
+            importance_score=9.8
+        ),
+        NewsStory(
+            topic_id="visa_global_opportunities",
+            topic_name="Free Visa Updates, Work Permits & Global Tech Migration",
+            title="UK Global Talent & Skilled Worker Tech Visa Guide: Fast-Track Route Without a Job Offer",
+            url="https://gov.uk/global-talent-digital-technology-visa",
+            summary="Software engineers, AI researchers, and digital tech leaders can apply for the UK Global Talent Visa via Tech Nation endorsement, allowing complete freedom to work, freelance, or launch a tech startup in the UK.",
+            source="UK Visas and Immigration (UKVI)",
+            published_at=datetime.now(timezone.utc),
+            importance_score=9.6
         ),
     ],
     "cyber_security_alerts": [
@@ -485,10 +568,12 @@ class NewsFetcher:
             else:
                 eligible_topic_ids = all_topic_ids
 
-            # Sort eligible topics by least posted frequency in the past 14 days
+            # Sort eligible topics by weighted frequency (high-engagement topics get priority)
             topic_counts = self.db.get_topic_counts(days_lookback=14)
-            eligible_topic_ids.sort(key=lambda tid: topic_counts.get(tid, 0))
-            logger.info(f"Eligible topics for today (sorted by rotation priority): {eligible_topic_ids}")
+            eligible_topic_ids.sort(
+                key=lambda tid: topic_counts.get(tid, 0) / TOPIC_ENGAGEMENT_WEIGHTS.get(tid, 1.0)
+            )
+            logger.info(f"Eligible topics for today (sorted by engagement-weighted priority): {eligible_topic_ids}")
 
         # Try to find the top story among eligible topics
         best_candidate: Optional[NewsStory] = None

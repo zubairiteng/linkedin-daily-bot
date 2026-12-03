@@ -49,6 +49,12 @@ TOPICS: Dict[str, TopicConfig] = {
         rss_query='("PPSC lecturer" OR "FPSC lecturer" OR "university jobs Pakistan" OR "HEC faculty" OR "HEC research grant" OR "PhD scholarship teachers") when:14d',
         search_keywords="PPSC FPSC CS lecturer jobs university faculty HEC research grant Pakistan",
     ),
+    "visa_global_opportunities": TopicConfig(
+        id="visa_global_opportunities",
+        name="Free Visa Updates, Work Permits & Global Tech Migration",
+        rss_query='("Germany Opportunity Card" OR "Chancenkarte Pakistan" OR "UAE job seeker visa" OR "UK Global Talent visa" OR "Europe work visa Pakistan" OR "digital nomad visa") when:14d',
+        search_keywords="Germany Opportunity Card Chancenkarte UAE job seeker visa Europe work visa Pakistan",
+    ),
 }
 
 

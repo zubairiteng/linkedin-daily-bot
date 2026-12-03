@@ -241,7 +241,7 @@ class PostGenerator:
         if topic_id == "cyber_security_alerts":
             accent = COLOR_RED_ALERT
             save_text = "Share to save someone"
-        elif topic_id == "cm_internships_jobs":
+        elif topic_id in ("cm_internships_jobs", "visa_global_opportunities"):
             accent = COLOR_EMERALD
             save_text = "Save & apply today"
         elif topic_id == "teachers_academics_wins":
