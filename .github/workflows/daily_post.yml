@@ -2,8 +2,13 @@ name: Daily LinkedIn News Post
 
 on:
   schedule:
-    # Triggers daily at 03:00 UTC (8:00 AM Pakistan Standard Time / PKT, UTC+5)
-    - cron: '0 3 * * *'
+    # Triggers 3 times daily (PKT = UTC+5):
+    # - 04:00 UTC = 9:00 AM PKT (Morning)
+    # - 09:00 UTC = 2:00 PM PKT (Afternoon)
+    # - 15:00 UTC = 8:00 PM PKT (Evening)
+    - cron: '0 4 * * *'
+    - cron: '0 9 * * *'
+    - cron: '0 15 * * *'
   workflow_dispatch:
     inputs:
       skip_delay:

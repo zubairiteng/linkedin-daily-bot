@@ -397,8 +397,8 @@ class NewsFetcher:
 
             feed = feedparser.parse(response.content)
             now_utc = datetime.now(timezone.utc)
-            # Accept news up to 30 hours old to account for timezones
-            cutoff_time = now_utc - timedelta(hours=30)
+            # Accept news up to 72 hours old to support 3 daily posts across high-priority topics
+            cutoff_time = now_utc - timedelta(hours=72)
 
             for entry in feed.entries[:max_results]:
                 title = entry.get("title", "").strip()
