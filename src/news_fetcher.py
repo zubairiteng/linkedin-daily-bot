@@ -32,7 +32,7 @@ HEADERS = {
 
 @dataclass
 class NewsStory:
-    """Represents a fresh news article."""
+    """Represents a fresh news article or verified active opportunity."""
     topic_id: str
     topic_name: str
     title: str
@@ -41,6 +41,15 @@ class NewsStory:
     source: str
     published_at: datetime
     importance_score: float = 0.0
+    expires_at: Optional[datetime] = None
+    is_evergreen_guide: bool = False
+
+    def is_expired(self, now: Optional[datetime] = None) -> bool:
+        """Return True if this opportunity has passed its application deadline."""
+        if self.expires_at is None:
+            return False
+        ref = now or datetime.now(timezone.utc)
+        return ref > self.expires_at
 
     def to_dict(self) -> dict:
         return {
@@ -52,6 +61,8 @@ class NewsStory:
             "source": self.source,
             "published_at": self.published_at.isoformat(),
             "importance_score": self.importance_score,
+            "expires_at": self.expires_at.isoformat() if self.expires_at else None,
+            "is_evergreen_guide": self.is_evergreen_guide,
         }
 
 
@@ -103,236 +114,159 @@ TOPIC_ENGAGEMENT_WEIGHTS: Dict[str, float] = {
 }
 
 
-# Curated verified registry of real, high-demand opportunities & threat warnings for Pakistan & tech community
+# Curated verified registry of active deadline opportunities & honest evergreen guides
 CURATED_OPPORTUNITIES_REGISTRY: Dict[str, List[NewsStory]] = {
     "cm_internships_jobs": [
         NewsStory(
             topic_id="cm_internships_jobs",
-            topic_name="CM IT Internships, NAVTTC & Paid Tech Programs",
-            title="CM Punjab Paid IT Internship Program 2026: Rs. 60,000/Month Stipend for Fresh CS Graduates",
-            url="https://internship.punjab.gov.pk/cm-it-internship-2026",
-            summary="Chief Minister Punjab announces a massive 6-month paid IT internship program with Rs. 60,000 monthly stipend. Fresh graduates in Computer Science, Software Engineering, IT, and Data Science are placed in top tier software houses with direct employment prospects.",
-            source="Punjab Information Technology Board (PITB)",
+            topic_name="CM IT Internships, PSDF, NAVTTC, TEVTA & PITB Programs",
+            title="PSEB Tech Industry Apprenticeship & Graduate Placement Guide for CS & AI Students",
+            url="https://pseb.org.pk/apprenticeship-program",
+            summary="Evergreen Career Guide: Pakistan Software Export Board (PSEB) connects fresh CS, SE, and AI graduates with export-oriented software houses through industry apprenticeships, subsidized cloud certifications, and direct hiring portals. Always check the official PSEB portal for current open cohorts.",
+            source="Pakistan Software Export Board (PSEB)",
             published_at=datetime.now(timezone.utc),
-            importance_score=10.0
+            importance_score=9.5,
+            is_evergreen_guide=True
         ),
         NewsStory(
             topic_id="cm_internships_jobs",
             topic_name="CM IT Internships, PSDF, NAVTTC, TEVTA & PITB Programs",
-            title="NAVTTC Free High-Tech AI & Cloud Computing Training Batch: 100% Free with Monthly Stipend",
-            url="https://navttc.gov.pk/high-tech-batch-2026",
-            summary="National Vocational and Technical Training Commission (NAVTTC) opens free admissions for Prime Minister's High-Tech training in Artificial Intelligence, Python Programming, Cloud Computing, and Cyber Security with stipend for deserving candidates.",
-            source="NAVTTC Pakistan",
+            title="How to Get Free Govt-Funded IT Training in Pakistan (NAVTTC, PSDF, TEVTA & e-Rozgaar)",
+            url="https://navttc.gov.pk/",
+            summary="Evergreen Resource Guide: Students and graduates looking for free hands-on training in AI, Cloud Computing, Web Development, and Freelancing can track active cohorts on official portals of NAVTTC, PSDF, TEVTA, and PITB e-Rozgaar instead of paying expensive private bootcamps.",
+            source="NAVTTC / PSDF / PITB Guide",
             published_at=datetime.now(timezone.utc),
-            importance_score=9.8
-        ),
-        NewsStory(
-            topic_id="cm_internships_jobs",
-            topic_name="CM IT Internships, PSDF, NAVTTC, TEVTA & PITB Programs",
-            title="PSDF 100% Free Paid Tech & Digital Skills Training: Monthly Stipend, Free Uniform & Job Placement",
-            url="https://psdf.org.pk/free-paid-skills-training-2026",
-            summary="Punjab Skills Development Fund (PSDF) offers 100% free technical, web development, e-commerce, and IT certifications with monthly stipend, free training material, and direct industry placement across Punjab.",
-            source="Punjab Skills Development Fund (PSDF)",
-            published_at=datetime.now(timezone.utc),
-            importance_score=9.7
-        ),
-        NewsStory(
-            topic_id="cm_internships_jobs",
-            topic_name="CM IT Internships, PSDF, NAVTTC, TEVTA & PITB Programs",
-            title="PITB e-Rozgaar & TEVTA Free IT Training Program: Earn Online with Zero Tuition Fees",
-            url="https://erozgaar.pitb.gov.pk/free-it-freelancing-training",
-            summary="Punjab Information Technology Board (PITB) and TEVTA jointly offer free hands-on training in Technical Web Development, UI/UX Design, E-Commerce, and Freelancing to empower graduates to earn in USD from home.",
-            source="PITB & TEVTA",
-            published_at=datetime.now(timezone.utc),
-            importance_score=9.6
+            importance_score=9.3,
+            is_evergreen_guide=True
         ),
     ],
     "free_scholarships_courses": [
         NewsStory(
             topic_id="free_scholarships_courses",
             topic_name="Fully-Funded Scholarships & Free Tech Certifications",
-            title="HEC DLSEI Free Coursera Professional License Scheme: Access 4,000+ Courses & Global Certifications",
-            url="https://dlsei.hec.gov.pk/free-license-program",
-            summary="Higher Education Commission of Pakistan (HEC) Digital Learning and Skills Enrichment Initiative offers free Coursera enterprise licenses for university students and teachers. Earn verified certificates from Google, IBM, and Meta at zero cost.",
-            source="Higher Education Commission (HEC)",
-            published_at=datetime.now(timezone.utc),
-            importance_score=9.8
-        ),
-        NewsStory(
-            topic_id="free_scholarships_courses",
-            topic_name="Fully-Funded Scholarships & Free Tech Certifications",
-            title="Google Career Certificates Scholarship Pakistan: Free Vouchers for Cyber Security, Python & Data Analytics",
-            url="https://techvalley.pk/google-career-certificates",
-            summary="Google in partnership with Tech Valley distributes thousands of 100% free scholarship vouchers across Pakistan for Google Career Certifications in Cyber Security, Data Analytics, and IT Automation.",
-            source="Tech Valley & Google for Education",
-            published_at=datetime.now(timezone.utc),
-            importance_score=9.6
-        ),
-        NewsStory(
-            topic_id="free_scholarships_courses",
-            topic_name="Fully-Funded Scholarships & Free Tech Certifications",
-            title="Honhaar Merit Scholarship Program: 100% Tuition Fee Coverage for BS & Graduate Students",
-            url="https://honhaarscholarship.punjabhec.gov.pk/bs-graduate-scholarships",
-            summary="Chief Minister Honhaar Scholarship Program covers 100% of tuition fees for deserving Bachelor's (BS) and undergraduate students in Computer Science, AI, Data Science, and Engineering across public and top private universities.",
-            source="Punjab Higher Education Commission (PHEC)",
-            published_at=datetime.now(timezone.utc),
-            importance_score=9.7
-        ),
-        NewsStory(
-            topic_id="free_scholarships_courses",
-            topic_name="Fully-Funded Scholarships & Free Tech Certifications",
-            title="Stipendium Hungaricum Fully-Funded Scholarships via HEC: BS, MS & PhD in Europe",
-            url="https://hec.gov.pk/stipendium-hungaricum-europe-scholarship",
-            summary="HEC invites applications from Pakistani students for Stipendium Hungaricum fully-funded scholarships in Hungary for Bachelor's, Master's, and PhD degrees, covering 100% tuition, accommodation, medical insurance, and monthly stipend.",
-            source="Higher Education Commission (HEC)",
-            published_at=datetime.now(timezone.utc),
-            importance_score=9.5
-        ),
-        NewsStory(
-            topic_id="free_scholarships_courses",
-            topic_name="Fully-Funded Scholarships & Free Tech Certifications",
             title="HEC Undergraduate Semester Exchange Program 2027: Fully-Funded Study Abroad (Deadline Dec 31)",
-            url="https://scholarship.hec.gov.pk/semester-exchange-2027",
-            summary="HEC Allama Muhammad Iqbal Undergraduate Semester Exchange Program 2027 is open for 3rd to 6th semester Pakistani BS students until December 31, 2026. Covers 100% tuition waiver, return airfare, and monthly living stipend abroad.",
+            url="https://scholarship.hec.gov.pk/",
+            summary="Active Opportunity (Deadline December 31, 2026): HEC Allama Muhammad Iqbal Undergraduate Semester Exchange Program 2027 is open for 3rd to 6th semester Pakistani BS students. Covers 100% tuition waiver, return airfare, and monthly living stipend abroad.",
             source="Higher Education Commission (HEC)",
             published_at=datetime.now(timezone.utc),
-            importance_score=9.9
+            importance_score=9.9,
+            expires_at=datetime(2026, 12, 31, 23, 59, tzinfo=timezone.utc)
         ),
         NewsStory(
             topic_id="free_scholarships_courses",
             topic_name="Fully-Funded Scholarships & Free Tech Certifications",
-            title="Commonwealth Shared Scholarships 2027 (UK): Full Tuition, Airfare & Stipend (Closing Dec 8)",
-            url="https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-2027",
-            summary="Applications are closing December 8, 2026 for UK Commonwealth Shared Scholarships 2027 for Master's students from Pakistan. Covers 100% UK tuition fees, return airfare, warm clothing allowance, and monthly living stipend.",
-            source="Commonwealth Scholarship Commission (UK)",
-            published_at=datetime.now(timezone.utc),
-            importance_score=10.0
-        ),
-        NewsStory(
-            topic_id="free_scholarships_courses",
-            topic_name="Fully-Funded Scholarships & Free Tech Certifications",
-            title="Chinese Government Scholarship (CSC) 2027-28 Open via HEC: BS, MS & PhD with Monthly Stipend",
-            url="https://hec.gov.pk/chinese-govt-csc-scholarship-2027",
-            summary="Chinese Government Scholarship (CSC) 2027-28 is open for Pakistani students in BS, Master's, and PhD programs. Covers 100% tuition, free on-campus hostel, medical insurance, and monthly stipend up to 3,500 RMB.",
+            title="Chinese Government Scholarship (CSC) 2027-28 via HEC: BS, MS & PhD with Monthly Stipend",
+            url="https://hec.gov.pk/english/scholarshipsgrants/lao/Pages/default.aspx",
+            summary="Active Opportunity (2027-28 Intake): Chinese Government Scholarship (CSC) is open for Pakistani students in BS, Master's, and PhD programs via HEC LOA & Chinese universities. Covers 100% tuition, free on-campus hostel, medical insurance, and monthly stipend.",
             source="HEC & China Scholarship Council",
             published_at=datetime.now(timezone.utc),
-            importance_score=9.7
+            importance_score=9.8,
+            expires_at=datetime(2027, 1, 15, 23, 59, tzinfo=timezone.utc)
         ),
         NewsStory(
             topic_id="free_scholarships_courses",
             topic_name="Fully-Funded Scholarships & Free Tech Certifications",
             title="Erasmus Mundus Joint Masters Scholarships (Europe): 100% Funded Multi-Country Degree",
-            url="https://ec.europa.eu/erasmus-mundus-scholarships-2027",
-            summary="Erasmus Mundus Joint Master's applications are open across European universities for 2027 intake. Covers full tuition fees, international travel allowance, health insurance, and generous monthly living stipend.",
+            url="https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+            summary="Active Intake (Dec 2026 - Jan 2027): Erasmus Mundus Joint Master's applications are open across European universities for the 2027 intake. Covers full tuition fees, international travel allowance, health insurance, and generous monthly living stipend.",
             source="European Union / Erasmus+",
             published_at=datetime.now(timezone.utc),
-            importance_score=9.8
+            importance_score=9.8,
+            expires_at=datetime(2027, 1, 31, 23, 59, tzinfo=timezone.utc)
+        ),
+        NewsStory(
+            topic_id="free_scholarships_courses",
+            topic_name="Fully-Funded Scholarships & Free Tech Certifications",
+            title="Stipendium Hungaricum Fully-Funded Scholarships via HEC: BS, MS & PhD in Europe",
+            url="https://stipendiumhungaricum.hu/",
+            summary="Active Intake (Closes Mid-January 2027): HEC invites applications from Pakistani students for Stipendium Hungaricum fully-funded scholarships in Hungary for Bachelor's, Master's, and PhD degrees, covering 100% tuition, accommodation, medical insurance, and monthly stipend.",
+            source="Higher Education Commission (HEC)",
+            published_at=datetime.now(timezone.utc),
+            importance_score=9.7,
+            expires_at=datetime(2027, 1, 15, 23, 59, tzinfo=timezone.utc)
+        ),
+        NewsStory(
+            topic_id="free_scholarships_courses",
+            topic_name="Fully-Funded Scholarships & Free Tech Certifications",
+            title="HEC DLSEI Free Coursera Access Guide: How University Students Get Google & IBM Certificates Free",
+            url="https://dlsei.hec.gov.pk/",
+            summary="Evergreen Resource Guide: Under HEC's Digital Learning and Skills Enrichment Initiative (DLSEI), Pakistani university students and faculty can register through their university focal person to access Coursera enterprise licenses for Google, IBM, and Meta certificates.",
+            source="Higher Education Commission (HEC)",
+            published_at=datetime.now(timezone.utc),
+            importance_score=9.4,
+            is_evergreen_guide=True
         ),
     ],
     "visa_global_opportunities": [
         NewsStory(
             topic_id="visa_global_opportunities",
             topic_name="Free Visa Updates, Work Permits & Global Tech Migration",
-            title="Germany Opportunity Card (Chancenkarte): Move to Europe Without a Job Offer & Work 20 Hrs/Week",
-            url="https://make-it-in-germany.com/opportunity-card-pakistan-2026",
-            summary="Pakistani university graduates with HEC-attested degrees and English (B2) or German (A1) can apply for Germany's 1-year Opportunity Card (Chancenkarte) to search for full-time tech jobs in Germany while legally working 20 hours/week part-time.",
-            source="German Federal Foreign Office / Make it in Germany",
+            title="UAE 60, 90 & 120-Day Job Seeker Visa Guide: No Local Sponsor Required for Skilled Graduates",
+            url="https://icp.gov.ae/",
+            summary="Evergreen Migration Guide: Skilled tech professionals and bachelor's graduates from top universities can enter the UAE on a 60, 90, or 120-day Job Seeker Exploration Visa without any local host or sponsor to attend on-site interviews in Dubai and Abu Dhabi.",
+            source="UAE ICP Official Portal",
             published_at=datetime.now(timezone.utc),
-            importance_score=10.0
+            importance_score=9.7,
+            is_evergreen_guide=True
         ),
         NewsStory(
             topic_id="visa_global_opportunities",
             topic_name="Free Visa Updates, Work Permits & Global Tech Migration",
-            title="UAE 60, 90 & 120-Day Job Seeker Visa Update: No Local Sponsor Required for Skilled Graduates",
-            url="https://icp.gov.ae/uae-job-seeker-visit-visa-2026",
-            summary="Skilled tech professionals and bachelor's graduates from top universities can enter the UAE on a 60, 90, or 120-day Job Seeker Exploration Visa without any local host or sponsor to attend on-site interviews in Dubai and Abu Dhabi.",
-            source="UAE ICP & Gulf Career Advisory",
-            published_at=datetime.now(timezone.utc),
-            importance_score=9.8
-        ),
-        NewsStory(
-            topic_id="visa_global_opportunities",
-            topic_name="Free Visa Updates, Work Permits & Global Tech Migration",
-            title="UK Global Talent & Skilled Worker Tech Visa Guide: Fast-Track Route Without a Job Offer",
-            url="https://gov.uk/global-talent-digital-technology-visa",
-            summary="Software engineers, AI researchers, and digital tech leaders can apply for the UK Global Talent Visa via Tech Nation endorsement, allowing complete freedom to work, freelance, or launch a tech startup in the UK.",
+            title="UK Global Talent Tech Visa Guide: Fast-Track Route Without a Job Offer",
+            url="https://www.gov.uk/global-talent-digital-technology",
+            summary="Evergreen Migration Guide: Software engineers, AI researchers, and digital tech leaders can apply for the UK Global Talent Visa via endorsement, allowing complete freedom to work, freelance, or launch a tech startup in the UK without employer sponsorship.",
             source="UK Visas and Immigration (UKVI)",
             published_at=datetime.now(timezone.utc),
-            importance_score=9.6
+            importance_score=9.5,
+            is_evergreen_guide=True
         ),
     ],
     "cyber_security_alerts": [
         NewsStory(
             topic_id="cyber_security_alerts",
-            topic_name="Cybersecurity Warnings, Online Scams & Threat Alerts",
-            title="Urgent Security Alert: Massive WhatsApp Account Takeover & Banking SMS Scams Targeting Pakistani Users",
-            url="https://cert.gov.pk/advisory-whatsapp-banking-scams",
-            summary="National CERT issues a critical advisory regarding WhatsApp hijacking via fake courier delivery calls and online banking OTP phishing. Attackers compromise accounts to defraud contacts and drain digital wallets.",
+            topic_name="Cybersecurity Warnings, Online Scams & Surprising Alerts",
+            title="WhatsApp Account Takeover & Banking OTP Scam Prevention: 3 Steps Every Family Needs",
+            url="https://cert.gov.pk/",
+            summary="Evergreen Security Advisory: Scammers continue to target Pakistani users via fake courier delivery calls asking for 6-digit SMS verification codes and banking OTP phishing. Enabling Two-Step Verification PIN and never sharing OTPs stops account hijacking.",
             source="National Cyber Emergency Response Team (PakCERT)",
             published_at=datetime.now(timezone.utc),
-            importance_score=10.0
+            importance_score=9.5,
+            is_evergreen_guide=True
         ),
         NewsStory(
             topic_id="cyber_security_alerts",
-            topic_name="Cybersecurity Warnings, Online Scams & Threat Alerts",
-            title="Fake Remote Job & Crypto Task Scam Alert: How Job Seekers Are Losing Savings on Telegram & WhatsApp",
-            url="https://fia.gov.pk/cybercrime-alert-fake-remote-jobs",
-            summary="FIA Cyber Crime Wing warns students and freelancers against fake 'Like YouTube videos for money' and fake remote data entry jobs that demand initial security deposits through digital wallets.",
-            source="FIA Cyber Crime Wing",
+            topic_name="Cybersecurity Warnings, Online Scams & Surprising Alerts",
+            title="AI Voice Cloning & Fake Telegram Remote Job Scams: How to Protect Students & Parents",
+            url="https://www.fia.gov.pk/",
+            summary="Evergreen Security Advisory: Cybersecurity teams warn against fake 'Like videos for daily pay' Telegram scams and AI voice cloning calls mimicking family members for urgent Easypaisa/JazzCash transfers.",
+            source="FIA Cyber Crime Prevention Guide",
             published_at=datetime.now(timezone.utc),
-            importance_score=9.7
-        ),
-        NewsStory(
-            topic_id="cyber_security_alerts",
-            topic_name="Cybersecurity Warnings, Online Scams & Threat Alerts",
-            title="Shocking AI Voice Cloning Scam Warning: Criminals Mimic Family Voices on Calls for Urgent Cash",
-            url="https://cert.gov.pk/advisory-ai-voice-cloning-scams",
-            summary="Cybersecurity experts warn of rising AI voice cloning scams where attackers clone a family member's voice from social media videos and call parents begging for urgent Easypaisa or JazzCash transfers.",
-            source="Cyber Security Advisory Pakistan",
-            published_at=datetime.now(timezone.utc),
-            importance_score=9.8
+            importance_score=9.4,
+            is_evergreen_guide=True
         ),
     ],
     "teachers_academics_wins": [
         NewsStory(
             topic_id="teachers_academics_wins",
-            topic_name="Opportunities & Good News for CS Teachers & Lecturers",
-            title="HEC Announces Fully-Funded Foreign PhD & Postdoc Scholarships for College & University Teachers",
-            url="https://hec.gov.pk/faculty-development-foreign-scholarship",
-            summary="HEC launches Phase-III of Faculty Development Program offering 100% tuition, airfare, and monthly foreign living allowance for university lecturers and college teachers to pursue PhD in top 500 QS ranked universities.",
-            source="HEC Faculty Development Directorate",
+            topic_name="Govt Lecturer Jobs, Universities & Academic Opportunities",
+            title="PPSC, FPSC & Public University CS Lecturer Jobs: Complete Preparation & Eligibility Guide",
+            url="https://www.ppsc.gop.pk/",
+            summary="Evergreen Career Guide: Provincial and Federal Public Service Commissions (PPSC/FPSC) and public universities regularly hire BPS-17 Lecturers and BPS-19 Assistant Professors in Computer Science and IT. Key preparation pillars: OS, DBMS, Networking, Data Structures, and Algorithms.",
+            source="Higher Education & Public Service Guide",
             published_at=datetime.now(timezone.utc),
-            importance_score=9.9
-        ),
-        NewsStory(
-            topic_id="teachers_academics_wins",
-            topic_name="Opportunities & Good News for CS Teachers & Lecturers",
-            title="National Research Program for Universities (NRPU): Up to Rs. 20 Million Research Grants for Faculty",
-            url="https://hec.gov.pk/nrpu-grants-2026",
-            summary="HEC opens applications for National Research Program for Universities (NRPU) offering substantial funding up to Rs. 20 Million for faculty members and researchers in AI, Cyber Security, and Engineering.",
-            source="HEC Research & Development Division",
-            published_at=datetime.now(timezone.utc),
-            importance_score=9.5
-        ),
-        NewsStory(
-            topic_id="teachers_academics_wins",
-            topic_name="Opportunities & Good News for CS Teachers & Lecturers",
-            title="Free HEC National Academy of Higher Education (NAHE) AI & Teaching Certification for Faculty",
-            url="https://nahe.hec.gov.pk/free-faculty-ai-certification",
-            summary="HEC's NAHE launches 100% free certified professional development cohorts for university lecturers and college teachers covering Generative AI in classrooms, modern research tools, and outcome-based education.",
-            source="HEC NAHE",
-            published_at=datetime.now(timezone.utc),
-            importance_score=9.4
+            importance_score=9.4,
+            is_evergreen_guide=True
         ),
         NewsStory(
             topic_id="teachers_academics_wins",
             topic_name="Govt Lecturer Jobs, Universities & Academic Opportunities",
-            title="PPSC, FPSC & Public University Lecturer / Assistant Professor Jobs: How CS Graduates Should Prepare",
-            url="https://ppsc.gop.pk/lecturer-university-faculty-preparation-2026",
-            summary="Provincial and Federal Public Service Commissions (PPSC/FPSC) and public universities regularly open BPS-17 Lecturer and BPS-19 Assistant Professor vacancies in Computer Science and IT. Key eligibility: MS/MPhil or BS (16 years) with strong fundamentals in OS, DBMS, Networking, and Algorithms.",
-            source="Higher Education & Public Service Guide",
+            title="ISTA Austria Fully-Funded PhD Scholarship in CS, AI & Sciences (Deadline Jan 8, 2027)",
+            url="https://phd.pages.ista.ac.at/",
+            summary="Active Opportunity (Deadline January 8, 2027): Institute of Science and Technology Austria (ISTA) invites BS and MS graduates in Computer Science, AI, Mathematics, and Physics to apply for fully-funded PhD positions with competitive international salary.",
+            source="ISTA Austria",
             published_at=datetime.now(timezone.utc),
-            importance_score=9.6
+            importance_score=9.8,
+            expires_at=datetime(2027, 1, 8, 23, 59, tzinfo=timezone.utc)
         ),
     ]
 }
@@ -355,6 +289,12 @@ def is_corporate_or_financial_pr(title: str, source: str) -> bool:
 def calculate_developer_relevance(title: str, summary: str, source: str, published_at: datetime) -> float:
     """Score article based on freshness, publication quality, and practical relevance."""
     combined_text = (title + " " + summary).lower()
+
+    # Reject region-locked non-Pakistan programs (e.g. Africa-only or India-only schemes)
+    excluded_regions = ["nigeria", "kenya", "south africa", "ghana", "uganda", "tanzania", "zimbabwe"]
+    if any(reg in combined_text for reg in excluded_regions) and "pakistan" not in combined_text:
+        return 0.0
+
     kw_matches = sum(1 for kw in DEVELOPER_BOOST_KEYWORDS if kw in combined_text)
     if kw_matches == 0:
         # Zero target domain keywords -> completely irrelevant
@@ -518,9 +458,12 @@ class NewsFetcher:
         else:
             stories = self.fetch_google_news_rss(topic)
 
-        # 2. Filter duplicates against local SQLite database
+        # 2. Filter expired items & duplicates against local SQLite database
         fresh_stories: List[NewsStory] = []
         for story in stories:
+            if story.is_expired():
+                logger.info(f"Skipping expired story: {story.title}")
+                continue
             if self.db.is_url_posted(story.url):
                 logger.debug(f"Skipping already posted URL: {story.url}")
                 continue
@@ -529,13 +472,16 @@ class NewsFetcher:
                 continue
             fresh_stories.append(story)
 
-        # 3. Fallback to curated high-demand opportunities/alerts registry if no fresh news found
-        if not fresh_stories and topic_id in CURATED_OPPORTUNITIES_REGISTRY:
-            logger.info(f"Using verified curated opportunities registry for topic '{topic_id}'")
+        # 3. Include verified active curated opportunities registry when no high-scoring RSS story (>= 6.5) is found
+        has_strong_rss = any(s.importance_score >= 6.5 for s in fresh_stories)
+        if (not fresh_stories or not has_strong_rss) and topic_id in CURATED_OPPORTUNITIES_REGISTRY:
+            logger.info(f"Including verified curated opportunities registry for topic '{topic_id}'")
             for opp in CURATED_OPPORTUNITIES_REGISTRY[topic_id]:
+                if opp.is_expired():
+                    logger.info(f"Skipping expired curated opportunity: {opp.title} (expired {opp.expires_at})")
+                    continue
                 if not self.db.is_url_posted(opp.url) and not self.db.is_similar_title_posted(opp.title):
                     fresh_stories.append(opp)
-                    break
 
         # Sort by importance / freshness
         fresh_stories.sort(key=lambda s: s.importance_score, reverse=True)

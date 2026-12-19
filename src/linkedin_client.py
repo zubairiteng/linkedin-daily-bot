@@ -10,6 +10,7 @@ import logging
 from pathlib import Path
 import time
 from typing import Optional, Dict, Any
+from urllib.parse import quote
 import requests
 
 from .config import Config
@@ -293,3 +294,39 @@ class LinkedInClient:
             )
         else:
             raise RuntimeError(f"LinkedIn posting failed ({res2.status_code}): {res2.text}")
+
+    def post_comment(self, post_urn: str, comment_text: str) -> bool:
+        """
+        Post a comment (such as the official apply/reference link) on an existing LinkedIn post.
+        Keeps the main post body free of external URLs for maximum algorithmic reach.
+        """
+        if not post_urn or post_urn in ("published", "posted", "urn:li:ugcPost:unknown"):
+            logger.warning(f"Cannot post comment: invalid post URN '{post_urn}'")
+            return False
+
+        self._load_token()
+        encoded_urn = quote(post_urn, safe="")
+        url = f"https://api.linkedin.com/v2/socialActions/{encoded_urn}/comments"
+        headers = {
+            "Authorization": f"Bearer {self.access_token}",
+            "X-Restli-Protocol-Version": "2.0.0",
+            "Content-Type": "application/json",
+        }
+        payload = {
+            "actor": self.author_urn,
+            "message": {
+                "text": comment_text
+            }
+        }
+
+        try:
+            res = requests.post(url, headers=headers, json=payload, timeout=20)
+            if res.status_code in (200, 201):
+                logger.info(f"Successfully posted first comment on {post_urn}!")
+                return True
+            else:
+                logger.warning(f"Failed to post comment on {post_urn} ({res.status_code}): {res.text}")
+                return False
+        except Exception as e:
+            logger.warning(f"Error posting comment on {post_urn}: {e}")
+            return False

@@ -109,3 +109,33 @@ def test_posted_history_json_sync():
         db = Database(tmp_path / "posted.db")
         assert db.is_url_posted("https://internship.punjab.gov.pk/cm-it-internship-2026")
         assert db.is_similar_title_posted("CM Punjab Paid IT Internship Program 2026")
+
+
+def test_story_expiration_filtering():
+    """Verify expired opportunities are flagged and active ones are kept."""
+    from datetime import datetime, timezone, timedelta
+    from src.news_fetcher import NewsStory
+
+    now = datetime.now(timezone.utc)
+    expired = NewsStory(
+        topic_id="free_scholarships_courses",
+        topic_name="Scholarships",
+        title="Expired Scholarship",
+        url="https://example.com/expired",
+        summary="Closed",
+        source="Test",
+        published_at=now - timedelta(days=10),
+        expires_at=now - timedelta(days=2),
+    )
+    active = NewsStory(
+        topic_id="free_scholarships_courses",
+        topic_name="Scholarships",
+        title="Active Scholarship",
+        url="https://example.com/active",
+        summary="Open",
+        source="Test",
+        published_at=now,
+        expires_at=now + timedelta(days=10),
+    )
+    assert expired.is_expired(now) is True
+    assert active.is_expired(now) is False

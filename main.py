@@ -238,6 +238,11 @@ def run_bot(
         result = linkedin.post(post_content, image_path=img_to_post)
         post_urn = result.get("post_urn", "published")
 
+        # 6.5 Drop official apply/source link in the comment section (keeps main post link-free)
+        if story.url and post_urn not in ("published", "posted", "urn:li:ugcPost:unknown"):
+            comment_msg = f"Official Details & Application Portal:\n{story.url}"
+            linkedin.post_comment(post_urn, comment_msg)
+
         # 7. Record post in database for deduplication and topic rotation
         db.record_post(
             topic_id=story.topic_id,

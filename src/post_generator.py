@@ -39,10 +39,11 @@ Strict Rules (Violation will cause the post to be rejected):
 4. NO self-introductions (never say 'As an AI Trainer' or 'As a CS Lecturer'). Dive straight into the value.
 5. ABSOLUTELY NO EXTERNAL LINKS OR URLS. Never include any web link in the post body (to maximize LinkedIn algorithmic reach).
 6. Use 2 to 4 functional, clean emojis (like 1️⃣, 2️⃣, 3️⃣, 💡, ⚠️, 🎓, 👇) for visual hierarchy. NO emoji spam.
-7. BANNED words and clichés (NEVER use any of these):
+7. NEVER invent or copy stipend amounts, deadlines, or numbers from the examples below if they are not in today's verified story. Stick strictly to the facts in today's story.
+8. BANNED words and clichés (NEVER use any of these):
 {', '.join(BANNED_PHRASES)}
-8. NO em-dashes (—). Use standard punctuation.
-9. NO bolding (**word**), NO markdown headers (#).
+9. NO em-dashes (—). Use standard punctuation.
+10. NO bolding (**word**), NO markdown headers (#).
 
 ---
 HIGH-ENGAGEMENT POST EXAMPLES:
@@ -147,15 +148,31 @@ class PostGenerator:
 
     def _build_user_prompt(self, story: NewsStory, feedback: Optional[str] = None) -> str:
         """Construct user prompt for LLM."""
+        is_guide = getattr(story, "is_evergreen_guide", False)
+        expires_at = getattr(story, "expires_at", None)
+        deadline_line = f"- Application Deadline: {expires_at.strftime('%B %d, %Y')}\n" if expires_at else ""
+        honesty_rule = (
+            "IMPORTANT: This is an ongoing guide/resource, NOT breaking news announced today. "
+            "Do NOT claim it 'just launched today' or 'was just announced'. Frame it honestly as a practical guide or active pathway. "
+            if is_guide else
+            "Only state facts, dates, and figures present in the summary above. "
+        )
+        comment_cta_rule = (
+            "Mention briefly that the official portal link is in the first comment below (e.g. 'Official link is in the first comment!'). "
+            if getattr(story, "url", "") else ""
+        )
+
         prompt = (
-            f"Here is today's verified tech development:\n"
+            f"Here is today's verified item:\n"
             f"- Topic: {story.topic_name}\n"
             f"- Headline: {story.title}\n"
             f"- Outlet/Source: {story.source}\n"
-            f"- Published: {story.published_at.strftime('%A, %B %d, %Y')}\n"
+            f"- Date: {story.published_at.strftime('%A, %B %d, %Y')}\n"
+            f"{deadline_line}"
             f"- Summary: {story.summary}\n\n"
-            f"Write a viral, high-engagement LinkedIn post in English following the Hook -> Context -> 3 Actionable Tips -> Low-friction Question formula. "
-            f"Do NOT include any external links or URLs. "
+            f"Write a viral, high-engagement LinkedIn post in English following the Hook -> Context -> Value/Steps -> Low-friction Question formula. "
+            f"{honesty_rule}{comment_cta_rule}"
+            f"Do NOT include any external links or URLs in the post body. "
             f"Do NOT start with or use self-labels like 'As an AI Trainer' or 'As a CS Lecturer'; dive directly into the insight."
         )
 
@@ -258,10 +275,11 @@ class PostGenerator:
             f"- Context: {story.summary}\n\n"
             f"Create structured data for a 1200x1200px square royal blue infographic card in English for Zubair Ahmad.\n"
             f"Style rules:\n"
-            f"- badge: Category or alert badge in 2 to 4 uppercase words (e.g. '⚠️ URGENT CYBER ALERT', '📢 CM IT INTERNSHIP', '🎓 FREE CERTIFICATIONS')\n"
-            f"- headline_line1: 2 to 4 punchy uppercase words in white (e.g. 'RS. 60,000/MONTH', 'PROTECT YOUR WHATSAPP', 'FREE COURSERA')\n"
-            f"- headline_line2: 2 to 4 punchy uppercase words (accent/yellow emphasis, e.g. 'PAID IT INTERNSHIPS', 'FROM HACKERS NOW', 'ENTERPRISE ACCESS')\n"
+            f"- badge: Category or alert badge in 2 to 4 uppercase words matching THIS story (e.g. 'GLOBAL TECH MIGRATION', 'FREE CERTIFICATIONS', 'PSEB TECH FELLOWSHIP')\n"
+            f"- headline_line1: 2 to 4 punchy uppercase words in white\n"
+            f"- headline_line2: 2 to 4 punchy uppercase words (accent/yellow emphasis)\n"
             f"- subtitle: A clear, high-impact 1-sentence introduction (10 to 16 words max)\n"
+            f"- NEVER copy 'RS. 60,000 / MO' or 'CM IT INTERNSHIP' unless the story is specifically about CM Punjab IT Internship.\n"
             f"- points: An array of 1, 2, or 3 points [badge_or_num, title, description]:\n"
             f"  * For a single big announcement (e.g. Paid Internship or Urgent Warning), return exactly 1 point with a prominent badge like 'RS. 60,000 / MONTH' and 3-4 bullet lines in description separated by '\\n'.\n"
             f"  * For actionable guides or defense steps, return 2 or 3 points with numbers '01', '02', '03' and 2 short lines in description.\n\n"
