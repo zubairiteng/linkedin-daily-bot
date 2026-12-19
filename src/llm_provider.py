@@ -121,28 +121,47 @@ class GeminiProvider(LLMProvider):
                 candidates.append(alt)
 
         last_err = None
+        import time
         for model_to_use in candidates:
-            try:
-                if model_to_use != self.model_name:
-                    logger.info(f"Retrying with alternative model: {model_to_use}")
-                response = self.client.models.generate_content(
-                    model=model_to_use,
-                    contents=user_prompt,
-                    config=types.GenerateContentConfig(
-                        system_instruction=system_prompt,
-                        temperature=temperature,
-                        max_output_tokens=2048,
-                    ),
-                )
-                return (response.text or "").strip()
-            except Exception as e:
-                last_err = e
-                err_str = str(e)
-                # Retry on 404 (model retired for new users) or 503 (temporary high demand spike)
-                if any(k in err_str for k in ("no longer available", "404", "503", "UNAVAILABLE", "not found")):
-                    logger.warning(f"Model '{model_to_use}' failed ({err_str[:90]}...). Trying next candidate...")
-                    continue
-                raise e
+            max_net_attempts = 2
+            for net_attempt in range(1, max_net_attempts + 1):
+                try:
+                    if model_to_use != self.model_name and net_attempt == 1:
+                        logger.info(f"Retrying with alternative model: {model_to_use}")
+                    response = self.client.models.generate_content(
+                        model=model_to_use,
+                        contents=user_prompt,
+                        config=types.GenerateContentConfig(
+                            system_instruction=system_prompt,
+                            temperature=temperature,
+                            max_output_tokens=2048,
+                        ),
+                    )
+                    return (response.text or "").strip()
+                except Exception as e:
+                    last_err = e
+                    err_str = str(e)
+                    err_lower = err_str.lower()
+                    # Retry transient SSL/network hiccups on the same model before failing over
+                    is_transient_net = any(k in err_lower for k in (
+                        "unexpected_eof_while_reading", "ssl", "eof occurred",
+                        "connection reset", "connection aborted", "timed out",
+                        "timeout", "remotedisconnected", "readerror", "connecterror"
+                    ))
+                    if is_transient_net and net_attempt < max_net_attempts:
+                        logger.warning(
+                            f"Transient network error on '{model_to_use}' (attempt {net_attempt}/{max_net_attempts}): "
+                            f"{err_str[:120]}. Retrying in 2s..."
+                        )
+                        time.sleep(2)
+                        continue
+                    # Fall back to next model on 404, 503, 429 quota spike, or persistent transient failure
+                    if is_transient_net or any(k in err_str for k in (
+                        "no longer available", "404", "503", "UNAVAILABLE", "not found", "429", "RESOURCE_EXHAUSTED"
+                    )):
+                        logger.warning(f"Model '{model_to_use}' failed ({err_str[:90]}...). Trying next candidate...")
+                        break
+                    raise e
 
         raise last_err
 
