@@ -28,7 +28,7 @@ TOPICS: Dict[str, TopicConfig] = {
     "cm_internships_jobs": TopicConfig(
         id="cm_internships_jobs",
         name="CM IT Internships, PSDF, NAVTTC, TEVTA & PITB Programs",
-        rss_query='("CM IT Internship" OR "PSDF" OR "NAVTTC" OR "TEVTA" OR "PITB" OR "DigiSkills" OR "IT internships Pakistan") when:14d',
+        rss_query='("CM IT Internship" OR "PSDF" OR "NAVTTC" OR "TEVTA" OR "PITB Pakistan" OR "DigiSkills" OR "IT internships Pakistan") when:14d',
         search_keywords="CM IT internship PSDF NAVTTC TEVTA PITB DigiSkills paid tech internships Pakistan",
     ),
     "free_scholarships_courses": TopicConfig(
@@ -52,7 +52,7 @@ TOPICS: Dict[str, TopicConfig] = {
     "visa_global_opportunities": TopicConfig(
         id="visa_global_opportunities",
         name="Free Visa Updates, Work Permits & Global Tech Migration",
-        rss_query='("Germany Opportunity Card" OR "Chancenkarte Pakistan" OR "UAE job seeker visa" OR "UK Global Talent visa" OR "Europe work visa Pakistan" OR "digital nomad visa") when:14d',
+        rss_query='("Germany Opportunity Card" OR "Chancenkarte Pakistan" OR "UAE job seeker visa" OR "UK Global Talent visa" OR "Europe work visa Pakistan") when:14d',
         search_keywords="Germany Opportunity Card Chancenkarte UAE job seeker visa Europe work visa Pakistan",
     ),
 }

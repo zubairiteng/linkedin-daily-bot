@@ -280,6 +280,7 @@ class PostGenerator:
             f"- headline_line2: 2 to 4 punchy uppercase words (accent/yellow emphasis)\n"
             f"- subtitle: A clear, high-impact 1-sentence introduction (10 to 16 words max)\n"
             f"- NEVER copy 'RS. 60,000 / MO' or 'CM IT INTERNSHIP' unless the story is specifically about CM Punjab IT Internship.\n"
+            f"- Current year is {story.published_at.year}. NEVER write outdated years like 2024 or 2025 unless explicitly in the story.\n"
             f"- points: An array of 1, 2, or 3 points [badge_or_num, title, description]:\n"
             f"  * For a single big announcement (e.g. Paid Internship or Urgent Warning), return exactly 1 point with a prominent badge like 'RS. 60,000 / MONTH' and 3-4 bullet lines in description separated by '\\n'.\n"
             f"  * For actionable guides or defense steps, return 2 or 3 points with numbers '01', '02', '03' and 2 short lines in description.\n\n"
