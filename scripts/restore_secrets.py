@@ -3,9 +3,12 @@ Helper script used by GitHub Actions to safely restore
 .env and token.json from environment variables without bash quoting or escaping issues.
 """
 
+import base64
+import io
 import json
 import os
 import sys
+import tarfile
 from pathlib import Path
 
 
@@ -38,6 +41,17 @@ def main():
     gemini_model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
     telegram_token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     telegram_chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    whatsapp_group = os.environ.get("WHATSAPP_GROUP", "").strip()
+    whatsapp_auth_b64 = os.environ.get("WHATSAPP_AUTH_B64", "").strip()
+
+    if whatsapp_auth_b64:
+        try:
+            raw_bytes = base64.b64decode(whatsapp_auth_b64)
+            with tarfile.open(fileobj=io.BytesIO(raw_bytes), mode="r:gz") as tar:
+                tar.extractall(path=root_dir, filter="data")
+            print("Successfully restored whatsapp_auth session directory.")
+        except Exception as e:
+            print(f"[WARNING] Failed to restore WHATSAPP_AUTH_B64: {e}", file=sys.stderr)
 
     env_lines = [
         f"LINKEDIN_CLIENT_ID={client_id}",
@@ -51,6 +65,8 @@ def main():
         "AUTO_POST=true",
         f"TELEGRAM_BOT_TOKEN={telegram_token}",
         f"TELEGRAM_CHAT_ID={telegram_chat_id}",
+        f"WHATSAPP_GROUP={whatsapp_group}",
+        "WHATSAPP_AUTH_DIR=whatsapp_auth",
         "DATABASE_PATH=posted.db",
         "LOG_FILE=bot.log",
         "LOG_LEVEL=INFO",

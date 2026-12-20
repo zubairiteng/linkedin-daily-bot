@@ -243,6 +243,12 @@ def run_bot(
             comment_msg = f"Official Details & Application Portal:\n{story.url}"
             linkedin.post_comment(post_urn, comment_msg)
 
+        # 6.6 Mirror exact LinkedIn post + poster card to configured WhatsApp group
+        from src.whatsapp_client import WhatsAppClient
+        wa_client = WhatsAppClient(config)
+        if wa_client.is_configured():
+            wa_client.send_post(post_content, image_path=img_to_post, portal_url=story.url)
+
         # 7. Record post in database for deduplication and topic rotation
         db.record_post(
             topic_id=story.topic_id,

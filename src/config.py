@@ -88,11 +88,15 @@ class Config:
     news_api_key: str = os.getenv("NEWS_API_KEY", "")
     gnews_api_key: str = os.getenv("GNEWS_API_KEY", "")
 
-    # Mode and Safety
+    # Telegram Approval
     auto_post: bool = os.getenv("AUTO_POST", "false").lower() in ("true", "1", "yes")
     telegram_bot_token: str = os.getenv("TELEGRAM_BOT_TOKEN", "")
     telegram_chat_id: str = os.getenv("TELEGRAM_CHAT_ID", "")
     telegram_poll_timeout_seconds: int = int(os.getenv("TELEGRAM_POLL_TIMEOUT_SECONDS", "7200"))
+
+    # WhatsApp Cross-Posting (headless Baileys session)
+    whatsapp_group: str = os.getenv("WHATSAPP_GROUP", "").strip()
+    whatsapp_auth_dir: Path = ROOT_DIR / os.getenv("WHATSAPP_AUTH_DIR", "whatsapp_auth")
 
     # Configured topics
     topics: Dict[str, TopicConfig] = field(default_factory=lambda: TOPICS)

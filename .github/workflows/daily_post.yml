@@ -43,6 +43,16 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Set up Node.js 22 (for headless WhatsApp cross-posting)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: whatsapp/package-lock.json
+
+      - name: Install WhatsApp Node dependencies
+        run: npm --prefix whatsapp ci --no-audit --no-fund
+
       - name: Restore persistent database cache
         uses: actions/cache@v4
         with:
@@ -60,6 +70,8 @@ jobs:
           LINKEDIN_TOKEN_JSON: ${{ secrets.LINKEDIN_TOKEN_JSON }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          WHATSAPP_AUTH_B64: ${{ secrets.WHATSAPP_AUTH_B64 }}
+          WHATSAPP_GROUP: ${{ secrets.WHATSAPP_GROUP }}
         run: |
           python scripts/restore_secrets.py
 
