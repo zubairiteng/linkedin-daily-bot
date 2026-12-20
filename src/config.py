@@ -27,9 +27,9 @@ class TopicConfig:
 TOPICS: Dict[str, TopicConfig] = {
     "cm_internships_jobs": TopicConfig(
         id="cm_internships_jobs",
-        name="CM IT Internships, PSDF, NAVTTC, TEVTA & PITB Programs",
-        rss_query='("CM IT Internship" OR "PSDF" OR "NAVTTC" OR "TEVTA" OR "PITB Pakistan" OR "DigiSkills" OR "IT internships Pakistan") when:14d',
-        search_keywords="CM IT internship PSDF NAVTTC TEVTA PITB DigiSkills paid tech internships Pakistan",
+        name="Gujranwala & Pakistan Jobs, Internships, PPSC & Tech Hiring",
+        rss_query='(("Gujranwala" AND ("job" OR "jobs" OR "internship" OR "hiring")) OR ((site:pk.indeed.com OR site:linkedin.com/jobs OR site:rozee.pk) ("Gujranwala" OR "Pakistan") ("Software" OR "IT" OR "Developer" OR "Internship")) OR ("PPSC" OR "FPSC" OR "CM IT Internship" OR "PSDF" OR "NAVTTC" OR "TEVTA" OR "PITB Pakistan")) when:4d',
+        search_keywords="Gujranwala jobs internships Indeed LinkedIn PPSC FPSC PITB tech hiring Pakistan",
     ),
     "free_scholarships_courses": TopicConfig(
         id="free_scholarships_courses",

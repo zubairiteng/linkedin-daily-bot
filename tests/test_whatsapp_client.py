@@ -56,3 +56,29 @@ def test_whatsapp_send_post_invokes_node_sender(tmp_path):
     assert "--group" in called_cmd
     assert "120363428209960105@g.us" in called_cmd
     assert "--image" in called_cmd
+
+
+def test_whatsapp_job_relevance_filter(tmp_path):
+    cfg = Config(root_dir=tmp_path, whatsapp_group="120363428209960105@g.us")
+    client = WhatsAppClient(cfg)
+
+    job_story = SimpleNamespace(
+        topic_id="cm_internships_jobs",
+        title="PPSC Advertisement 14/2026",
+        summary="266 govt vacancies open until Jan 1, 2027",
+    )
+    scam_story = SimpleNamespace(
+        topic_id="cyber_security_alerts",
+        title="WhatsApp OTP Scam Alert",
+        summary="Protect your family from phishing links",
+    )
+    lecturer_job = SimpleNamespace(
+        topic_id="teachers_academics_wins",
+        title="PPSC CS Lecturer Jobs 2026",
+        summary="Public university faculty recruitment open",
+    )
+
+    assert client.is_job_relevant(job_story) is True
+    assert client.is_job_relevant(scam_story) is False
+    assert client.is_job_relevant(lecturer_job) is True
+

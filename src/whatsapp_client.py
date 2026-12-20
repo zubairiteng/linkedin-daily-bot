@@ -19,9 +19,24 @@ logger = logging.getLogger(__name__)
 class WhatsAppClient:
     """Headless WhatsApp group/community poster backed by Baileys."""
 
+    JOB_RELEVANT_TOPICS = {"cm_internships_jobs"}
+    JOB_RELEVANT_KEYWORDS = (
+        "job", "jobs", "internship", "internships", "hiring", "vacancy",
+        "vacancies", "recruitment", "apprenticeship", "lecturer", "assistant professor",
+        "ppsc", "fpsc", "indeed", "rozee", "pitb", "pseb", "tevta", "psdf", "navttc",
+    )
+
     def __init__(self, config: Config):
         self.config = config
         self.script_path = config.root_dir / "whatsapp" / "wa_send.mjs"
+
+    def is_job_relevant(self, story) -> bool:
+        """Return True only if the story is a job, internship, or hiring opportunity."""
+        topic_id = getattr(story, "topic_id", "")
+        if topic_id in self.JOB_RELEVANT_TOPICS:
+            return True
+        text = f"{getattr(story, 'title', '')} {getattr(story, 'summary', '')}".lower()
+        return any(kw in text for kw in self.JOB_RELEVANT_KEYWORDS)
 
     def is_configured(self) -> bool:
         """Return True when target group, sender script, and saved session all exist."""

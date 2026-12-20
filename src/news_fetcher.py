@@ -119,6 +119,17 @@ CURATED_OPPORTUNITIES_REGISTRY: Dict[str, List[NewsStory]] = {
     "cm_internships_jobs": [
         NewsStory(
             topic_id="cm_internships_jobs",
+            topic_name="Gujranwala & Pakistan Jobs, Internships, PPSC & Tech Hiring",
+            title="PPSC Advertisement No. 14/2026: 266 Punjab Govt Vacancies (BS-11 to BS-18) — Closing Jan 1, 2027",
+            url="https://www.ppsc.gop.pk/Jobs.aspx",
+            summary="Active Official Recruitment (Published Dec 17, 2026; Deadline Jan 1, 2027): Punjab Public Service Commission (PPSC) Advertisement 14/2026 offers 266 permanent government vacancies (BS-11 to BS-18) across Punjab departments including Accounts/Audit Officers, Junior Clerks, Probation Officers, Agriculture, Healthcare, and Board of Revenue. Eligible for Punjab domicile holders including Gujranwala.",
+            source="Punjab Public Service Commission (PPSC)",
+            published_at=datetime(2026, 12, 17, 9, 0, tzinfo=timezone.utc),
+            importance_score=9.9,
+            expires_at=datetime(2027, 1, 1, 23, 59, tzinfo=timezone.utc)
+        ),
+        NewsStory(
+            topic_id="cm_internships_jobs",
             topic_name="CM IT Internships, PSDF, NAVTTC, TEVTA & PITB Programs",
             title="PSEB Tech Industry Apprenticeship & Graduate Placement Guide for CS & AI Students",
             url="https://pseb.org.pk/apprenticeship-program",
@@ -326,7 +337,7 @@ class NewsFetcher:
     def fetch_google_news_rss(self, topic: TopicConfig, max_results: int = 15) -> List[NewsStory]:
         """Fetch news from Google News RSS using the topic's search query."""
         encoded_query = urllib.parse.quote(topic.rss_query)
-        rss_url = f"https://news.google.com/rss/search?q={encoded_query}&hl=en-US&gl=US&ceid=US:en"
+        rss_url = f"https://news.google.com/rss/search?q={encoded_query}&hl=en-PK&gl=PK&ceid=PK:en"
 
         stories: List[NewsStory] = []
         try:
