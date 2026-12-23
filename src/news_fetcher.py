@@ -106,17 +106,50 @@ DEVELOPER_BOOST_KEYWORDS = [
 
 # Higher weight = selected more frequently in daily rotation based on high engagement
 TOPIC_ENGAGEMENT_WEIGHTS: Dict[str, float] = {
-    "free_scholarships_courses": 2.0,
-    "visa_global_opportunities": 2.0,
-    "cm_internships_jobs": 1.5,
-    "teachers_academics_wins": 1.0,
-    "cyber_security_alerts": 1.0,
+    "cm_internships_jobs": 3.0,
+    "free_scholarships_courses": 1.8,
+    "visa_global_opportunities": 1.8,
+    "teachers_academics_wins": 1.5,
+    "cyber_security_alerts": 0.8,
 }
 
 
 # Curated verified registry of active deadline opportunities & honest evergreen guides
 CURATED_OPPORTUNITIES_REGISTRY: Dict[str, List[NewsStory]] = {
     "cm_internships_jobs": [
+        NewsStory(
+            topic_id="cm_internships_jobs",
+            topic_name="Gujranwala & Pakistan Jobs, Internships, PPSC & Tech Hiring",
+            title="University of Narowal (Near Gujranwala) Associate Lecturer Jobs (BS-17 Equivalent) — Apply by Jan 18, 2027",
+            url="https://career.uon.edu.pk/",
+            summary="Active Official University Recruitment (Online Deadline: January 18, 2027; Hard copy deadline: January 22, 2027): University of Narowal invites applications for Associate Lecturer positions (BS-17 equivalent, 2-year contract) across multiple academic disciplines. Strong opportunity for fresh MS/MPhil and qualified graduates from Gujranwala, Narowal, Sialkot, and across Punjab.",
+            source="University of Narowal Career Portal",
+            published_at=datetime(2026, 12, 22, 9, 0, tzinfo=timezone.utc),
+            importance_score=10.0,
+            expires_at=datetime(2027, 1, 18, 23, 59, tzinfo=timezone.utc)
+        ),
+        NewsStory(
+            topic_id="cm_internships_jobs",
+            topic_name="Gujranwala & Pakistan Jobs, Internships, PPSC & Tech Hiring",
+            title="Air University Faculty & Lecturer in Computer Science Jobs — Closing Jan 1, 2027",
+            url="https://www.au.edu.pk/",
+            summary="Active Official Recruitment (Deadline: January 1, 2027): Air University Islamabad / Main Campus is hiring for Lecturer in Computer Science, Assistant Professors, and technical faculty roles. Submit online applications directly through the official Air University Job Portal before the closing date.",
+            source="Air University Official Careers",
+            published_at=datetime(2026, 12, 21, 9, 0, tzinfo=timezone.utc),
+            importance_score=9.8,
+            expires_at=datetime(2027, 1, 1, 23, 59, tzinfo=timezone.utc)
+        ),
+        NewsStory(
+            topic_id="cm_internships_jobs",
+            topic_name="Gujranwala & Pakistan Jobs, Internships, PPSC & Tech Hiring",
+            title="Ignite (National Technology Fund, MoITT) Jobs via National Jobs Portal — Deadline Jan 7, 2027",
+            url="https://njp.gov.pk/",
+            summary="Active Federal Public-Sector Recruitment (Deadline: January 7, 2027): Ignite National Technology Fund under the Ministry of IT & Telecom is accepting applications for public-sector project roles including Assistant Manager Internal Audit via the official National Jobs Portal (njp.gov.pk).",
+            source="National Jobs Portal (NJP)",
+            published_at=datetime(2026, 12, 21, 9, 0, tzinfo=timezone.utc),
+            importance_score=9.7,
+            expires_at=datetime(2027, 1, 7, 23, 59, tzinfo=timezone.utc)
+        ),
         NewsStory(
             topic_id="cm_internships_jobs",
             topic_name="Gujranwala & Pakistan Jobs, Internships, PPSC & Tech Hiring",
@@ -301,9 +334,13 @@ def calculate_developer_relevance(title: str, summary: str, source: str, publish
     """Score article based on freshness, publication quality, and practical relevance."""
     combined_text = (title + " " + summary).lower()
 
-    # Reject region-locked non-Pakistan programs (e.g. Africa-only or India-only schemes)
-    excluded_regions = ["nigeria", "kenya", "south africa", "ghana", "uganda", "tanzania", "zimbabwe"]
-    if any(reg in combined_text for reg in excluded_regions) and "pakistan" not in combined_text:
+    # Reject region-locked non-Pakistan programs & unrelated foreign clickbait
+    excluded_regions = [
+        "nigeria", "kenya", "south africa", "ghana", "uganda", "tanzania", "zimbabwe",
+        "ireland", "extra.ie", "costa rica", "tico times", "christmas", "australia only"
+    ]
+    source_lower = (source or "").lower()
+    if any(reg in combined_text or reg in source_lower for reg in excluded_regions) and "pakistan" not in combined_text:
         return 0.0
 
     kw_matches = sum(1 for kw in DEVELOPER_BOOST_KEYWORDS if kw in combined_text)

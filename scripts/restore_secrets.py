@@ -44,14 +44,17 @@ def main():
     whatsapp_group = os.environ.get("WHATSAPP_GROUP", "").strip()
     whatsapp_auth_b64 = os.environ.get("WHATSAPP_AUTH_B64", "").strip()
 
-    if whatsapp_auth_b64:
+    if whatsapp_auth_b64 and not (root_dir / "whatsapp_auth" / "creds.json").exists():
         try:
             raw_bytes = base64.b64decode(whatsapp_auth_b64)
             with tarfile.open(fileobj=io.BytesIO(raw_bytes), mode="r:gz") as tar:
                 tar.extractall(path=root_dir, filter="data")
             print("Successfully restored whatsapp_auth session directory.")
         except Exception as e:
-            print(f"[WARNING] Failed to restore WHATSAPP_AUTH_B64: {e}", file=sys.stderr)
+            print(f"[ERROR] Failed to restore WHATSAPP_AUTH_B64: {e}", file=sys.stderr)
+            sys.exit(1)
+    elif (root_dir / "whatsapp_auth" / "creds.json").exists():
+        print("Using cached whatsapp_auth/creds.json session.")
 
     env_lines = [
         f"LINKEDIN_CLIENT_ID={client_id}",

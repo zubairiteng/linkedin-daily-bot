@@ -56,9 +56,12 @@ jobs:
       - name: Restore persistent database cache
         uses: actions/cache@v4
         with:
-          path: posted.db
-          key: posted-db-${{ github.run_id }}
+          path: |
+            posted.db
+            whatsapp_auth
+          key: posted-db-wa-${{ github.run_id }}
           restore-keys: |
+            posted-db-wa-
             posted-db-
 
       - name: Restore .env and token.json from secrets

@@ -160,6 +160,7 @@ class GeminiProvider(LLMProvider):
                         "no longer available", "404", "503", "UNAVAILABLE", "not found", "429", "RESOURCE_EXHAUSTED"
                     )):
                         logger.warning(f"Model '{model_to_use}' failed ({err_str[:90]}...). Trying next candidate...")
+                        time.sleep(2)
                         break
                     raise e
 
